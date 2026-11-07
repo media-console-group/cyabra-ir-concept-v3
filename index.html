@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Cyabra, Inc. (Nasdaq: CYAB) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Cyabra (Nasdaq: CYAB) investor relations page. Not affiliated with Cyabra, Inc.; the official IR site is https://invest.cyabra.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..600&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#ec4824,accent-2=#fdb813,deep=#071010" --neutral-hue 195 --strategy full-palette  (full-palette)
+     accent   #ec4824 oklch(0.633 0.206 33.7)   real: the vermilion end of the logo mark gradient (logo.svg stop #EC4824)
+     accent-2 #fdb813 oklch(0.825 0.168 80.8)   real: the amber end of the same gradient (logo.svg stop #FDB813; favicon samples #f99500)
+     deep     #071010 oklch(0.164 0.014 195.9)  real: the wordmark ink in logo.svg (#071010)
+     measured: white on --accent-ink 7.74:1, --accent-ink on --paper 7.53:1, --text-mid on --tint 5.61:1, white on --accent-2-ink 7.21:1 */
+  --H: 33.7; --Hn: 195;
+  --accent:        oklch(0.633 0.206 33.7); /* bright vermilion: FILLS and strokes on light stock; text only on dark (accent on deep 5.06:1) */
+  --accent-lo:     oklch(0.633 0.206 33.7 / 0.14);
+  --accent-lt:     oklch(0.86 0.076 33.7);  /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.166 33.7);  /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.144 33.7);  /* hover */
+  --accent-2:      oklch(0.825 0.168 80.8); /* real amber: fills, strokes, marks; text on dark (11.04:1) */
+  --accent-2-lt:   oklch(0.86 0.134 80.8);
+  --accent-2-ink:  oklch(0.46 0.095 80.8);
+  --ink:           oklch(0.26 0.005 195);   /* headings */
+  --deep:          oklch(0.164 0.014 195.9);/* hero and the permanently dark bands (the logo wordmark ink) */
+  --deep-2:        oklch(0.125 0.012 195.9);/* gravest band (disclosures) and footer: darker than the hero, same hue, no added chroma */
+  --paper:         oklch(0.99 0.004 195);
+  --card:          oklch(0.996 0.004 195);
+  --tint:          oklch(0.965 0.017 33.7); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 33.7);  /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.005 195);
+  --text-mid:      oklch(0.49 0.005 195);
+  --line:          oklch(0.30 0.010 195 / 0.13);
+  --line-d:        oklch(0.98 0.009 33.7 / 0.14);
+  /* surface-slot defaults (foundation surface block); retuned in surface.css */
+  --sheet-edge:    oklch(0.40 0.144 33.7 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 33.7 / 0.05);
+  /* Cyabra: Plus Jakarta Sans is a real face of the company's own site (display weights 800 and 200 for contrast; also body). Martian Mono carries labels, dates and citations only.
+     Figures are set in Plus Jakarta Sans with tabular-nums (its zero is plain). Martian Mono is never used for a figure. */
+  --serif:         'Plus Jakarta Sans', system-ui, sans-serif;
+  --sans:          'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono:          'Martian Mono', ui-monospace, monospace;
+  --wrap: 1180px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:component wave */
+/* wave: hardened wave-field hero (new: only, D26; never on two consecutive companies). Band: dark (.hero.sec-dark).
+   Integrity: stroke comes from --motif-stroke (brand accent, never white); tune via these custom props, never the JS;
+   pointer-events:none so the field can never swallow a tap. Raise --motif-gap before touching anything else (cost). */
+.hero{position:relative;overflow:hidden;padding:0;background-color:var(--deep);color:oklch(0.90 0.008 var(--Hn))}
+.hero :focus-visible{outline-color:var(--accent-lt)}
+.hero-inner{position:relative;z-index:1;padding-block:clamp(72px,11vw,132px)}
+.wave-motif{position:absolute;inset:0;z-index:0;pointer-events:none;--motif-stroke:var(--accent-lt);--motif-stroke-op:.26;--motif-gap:8}
+.wave-motif.paused{opacity:.9;transition:opacity .4s var(--ease)}
+/* mc:layer */
+/* Cyabra visible layer. Archetype: magazine-grid (a 12-column page; every section is a spread whose cells take different spans; running folios; calendar ledger).
+   Signature: "flood and signal". A flood of grey lines in the hero with one bundle flagged vermilion; a folio hairline that sweeps once on reveal;
+   the share-count plate where one block is one million shares and the securities issued since July run past the shares outstanding.
+   Type: Plus Jakarta Sans at weights 200 and 800 for display contrast; Martian Mono for labels, dates and citations only. Every figure is Plus Jakarta Sans, tabular-nums. */
+
+/* ---------- type ---------- */
+body{font-feature-settings:"kern","liga"}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.03em}
+h2{font-weight:800;font-size:clamp(1.95rem,4vw,3.25rem);line-height:1.04;letter-spacing:-.035em;color:var(--ink);max-width:19ch}
+h2 .lt,h1 .lt{font-weight:200;letter-spacing:-.03em}
+header.s12 h2{max-width:30ch}
+.cap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0!important;border:0!important}
+.lead{font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.6;color:var(--text-mid);margin-top:20px;max-width:56ch}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em}
+.eyebrow::before{background:linear-gradient(90deg,var(--accent-2),var(--accent));width:18px;height:3px;border-radius:0}
+.src-l{font-family:var(--mono);font-size:.68em;letter-spacing:0;white-space:nowrap;color:var(--accent-ink);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:.2em}
+.src-l:hover{text-decoration-style:solid}
+.sec-dark .src-l,.hero .src-l{color:var(--accent-lt)}
+.doc-l{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mini-h{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-top:2px solid var(--ink);padding-top:11px;margin-bottom:18px;line-height:1.3}
+.tbl-note,.plate-cap,.team-note{font-size:.82rem;line-height:1.6;color:var(--text-mid);margin-top:14px;max-width:64ch}
+
+/* ---------- the magazine grid ---------- */
+.mag{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,4.6vw,60px) clamp(18px,2.4vw,32px);align-items:start}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:1 / -1}
+main>section{padding:clamp(64px,8.4vw,112px) 0}
+
+/* folio: the running head of each spread, a number, a department, a hairline that sweeps once, a source */
+.folio{display:grid;grid-template-columns:auto auto minmax(24px,1fr) auto;align-items:center;gap:14px;margin-bottom:clamp(30px,4.4vw,54px)}
+.folio-n{font-family:var(--sans);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--accent-ink);letter-spacing:-.01em}
+.folio-t{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.folio-s{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--text-mid);text-align:right}
+.folio-rule{display:block;height:2px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transform-origin:left center;transition:transform 1.5s var(--ease)}
+.js .reveal:not(.in) .motif-rule{transform:scaleX(0)}
+.sec-dark .folio-n{color:var(--accent-2-lt)}.sec-dark .folio-t{color:#fff}.sec-dark .folio-s{color:oklch(.78 .008 195)}
+
+/* ---------- hero ---------- */
+.hero{min-height:clamp(560px,88vh,840px);display:flex;align-items:center}
+.hero-inner{width:min(var(--wrap),100% - 44px);padding-block:clamp(60px,9vw,120px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,.84fr);gap:clamp(28px,5.6vw,80px);align-items:end}
+.hero h1{font-weight:200;font-size:clamp(2.5rem,5.4vw,4.7rem);line-height:.98;letter-spacing:-.04em;color:oklch(.93 .006 195);max-width:11ch}
+.hero h1 b{font-weight:800;color:#fff;display:block}
+.hero .eyebrow{color:var(--accent-2-lt)}
+.hero .lead{color:oklch(.84 .008 195);margin-top:26px;max-width:52ch;font-weight:400}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-pause{font-size:.76rem}
+.hero-facts{display:grid;gap:0;border-bottom:1px solid var(--line-d)}
+.hf{padding:17px 0 16px;border-top:1px solid var(--line-d);display:grid;gap:5px}
+.hf-v{font-family:var(--sans);font-weight:700;font-size:clamp(1.75rem,2.9vw,2.5rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.hf-k{font-size:.82rem;line-height:1.5;color:oklch(.8 .008 195);max-width:44ch}
+.hf-flag .hf-v{color:var(--accent-2-lt);font-weight:800}
+.hero-owl{position:absolute;z-index:0;right:-8vw;top:50%;width:min(66vw,780px);height:auto;transform:translateY(-50%);opacity:.07;pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+/* the wave field is a flood: grey lines, one bundle flagged vermilion at the left margin, two amber singles. Tune with the custom properties, never the JS. */
+#hero-motif{--motif-stroke:oklch(.86 .012 195);--motif-stroke-op:.15;--motif-gap:9}
+.wave-motif svg path:nth-child(n+10):nth-child(-n+17){stroke:var(--accent);stroke-opacity:.82}
+.wave-motif svg path:nth-child(20),.wave-motif svg path:nth-child(23){stroke:var(--accent-2);stroke-opacity:.6}
+/* a scan line crosses the field; it starts and ends off-screen, so the base state is the finished state */
+.motif-scan{position:absolute;top:0;bottom:0;left:0;width:2px;transform:translateX(-4vw);background:linear-gradient(180deg,transparent 0,var(--accent-2) 28%,var(--accent) 72%,transparent 100%);opacity:.5;animation:cy-scan 19s linear infinite}
+@keyframes cy-scan{0%{transform:translateX(-4vw)}100%{transform:translateX(104vw)}}
+
+/* ---------- business spread ---------- */
+.steps{list-style:none;margin-top:30px;border-top:2px solid var(--ink);max-width:58ch}
+.steps li{display:grid;grid-template-columns:1.6rem 5.6rem minmax(0,1fr);gap:4px 12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step-n{font-family:var(--mono);font-size:.7rem;color:var(--accent-ink);font-weight:500}
+.step-h{font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.step-t{font-size:.9rem;line-height:1.55;color:var(--text)}
+.fig-cluster{margin-top:30px;max-width:58ch}
+.fig-cluster svg{width:100%;height:auto;overflow:visible}
+.cl-real{fill:oklch(.62 .008 195 / .5)}
+.cl-fake{fill:var(--accent)}
+.cl-edge{stroke:var(--accent);stroke-opacity:.5;stroke-width:1;stroke-dasharray:var(--len);stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease)}
+.js .reveal:not(.in) .motif-edge{stroke-dashoffset:var(--len)}
+.cl-src{fill:var(--accent-2);stroke:var(--accent);stroke-width:1.6}
+figcaption{font-size:.8rem;line-height:1.55;color:var(--text-mid);margin-top:11px;max-width:60ch}
+.fig-scan{background:var(--tint);border-radius:16px;padding:clamp(12px,2vw,22px) clamp(12px,2vw,22px) 16px;margin-top:6px}
+.fig-scan img{width:100%;height:auto}
+.pull{margin:0;border-top:5px solid var(--ink);padding-top:22px;align-self:start}
+.pull p{font-weight:300;font-style:italic;font-size:clamp(1.5rem,2.7vw,2.25rem);line-height:1.2;letter-spacing:-.025em;color:var(--ink);max-width:22ch}
+.pull-src{display:block;font-style:normal;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--text-mid);margin-top:18px;line-height:1.6}
+.earn-list div{display:grid;grid-template-columns:9.4rem minmax(0,1fr);gap:6px 20px;padding:17px 0;border-top:1px solid var(--line)}
+.earn-list div:first-child{border-top:0;padding-top:4px}
+.earn-list dt{font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.earn-list dd{font-size:.9rem;line-height:1.6}
+.fig-chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 4px}
+.fig-chart img{width:100%;height:auto;border-radius:8px}
+.roster{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.roster li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:13px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);transition:background .25s var(--ease)}
+.roster li:hover{background:var(--tint)}
+.mono-i{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;font-weight:500}
+.rn{font-weight:700;color:var(--ink);font-size:.93rem;line-height:1.2}
+.rr{font-size:.76rem;color:var(--text-mid);line-height:1.35}
+.site-note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;line-height:1.6;color:var(--text)}
+.site-note b{color:var(--ink)}
+
+/* ---------- spread helpers ---------- */
+.vis{display:grid;gap:18px;align-content:start}
+.vis .fig-scan{margin-top:0}
+.vis .fig-cluster{margin-top:0;max-width:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
+.stack{display:grid;gap:clamp(28px,3.6vw,44px)}
+.stack .plate .mini-h{margin-top:0}
+.inside p{font-size:.95rem;line-height:1.66;color:var(--text);margin-top:12px}
+.vote-t{font-size:.92rem;line-height:1.64;color:var(--text);margin-bottom:12px}
+.forms{margin-top:30px;max-width:46ch;border-top:2px solid var(--ink)}
+.forms div{display:grid;grid-template-columns:4.8rem minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.forms dt{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--accent-ink);padding-top:2px}
+.forms dd{font-size:.86rem;line-height:1.55;color:var(--text)}
+.mg-plate{margin-top:30px;max-width:52ch}
+.rv-merger .rv-row,.mg-plate .rv-row{grid-template-columns:7.2rem minmax(0,1fr) 3.8rem}
+@media (min-width:901px){.sticky-h{position:sticky;top:104px;align-self:start}}
+
+/* ---------- plates and tables ---------- */
+.plate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
+.plate .mini-h{margin-top:0}
+.rv-g+.rv-g{margin-top:16px}
+.rv-gh{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mid);margin-bottom:7px}
+.rv-row,.rv-axis{display:grid;grid-template-columns:5.8rem minmax(0,1fr) 4rem;gap:10px;align-items:center}
+.rv-row{padding:3px 0}
+.rv-l{font-size:.8rem;color:var(--text);line-height:1.25}
+.rv-track{position:relative;display:block;height:15px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 33.3333%)}
+.rv-bar{display:block;height:100%;width:var(--w);transform-origin:left center;transition:transform 1.2s var(--ease)}
+.rv-ink{background:var(--ink)}.rv-amb{background:var(--accent-2)}
+.rv-v{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:600;font-size:.84rem;text-align:right;color:var(--ink)}
+.rv-axis{margin-top:8px}
+.rv-axt{grid-column:2;position:relative;height:1.3em;display:block;font-family:var(--mono);font-size:.62rem;color:var(--text-mid)}
+.rv-axt span{position:absolute;left:var(--x);transform:translateX(-50%)}
+.rv-axt span:first-child{transform:none}.rv-axt span:last-child{transform:translateX(-100%)}
+.js .reveal:not(.in) .motif-grow{transform:scaleX(0)}
+.rv-cash .rv-row{grid-template-columns:7.6rem minmax(0,1fr) 4rem}
+.rv-cash .rv-axis{grid-template-columns:7.6rem minmax(0,1fr) 4rem}
+
+table.fin{font-size:.88rem}
+table.fin td.num,table.fin th.num{text-align:right}
+table.fin td.num{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;font-size:.9rem}
+table.fin th[scope=row]{font-weight:500;color:var(--ink)}
+table.fin thead th{font-family:var(--serif);font-weight:800;font-size:.84rem;vertical-align:bottom;letter-spacing:-.01em}
+table.fin thead th small{display:block;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:0;color:var(--text-mid);margin-top:3px;line-height:1.3}
+table.fin tr.tot th,table.fin tr.tot td{font-weight:800}
+table.fin tbody tr{transition:background .2s var(--ease)}
+table.fin tbody tr:hover th,table.fin tbody tr:hover td{background:var(--tint)}
+table.fin td.terms{font-size:.84rem;color:var(--text);line-height:1.5}
+table.fin td.d{font-family:var(--mono);font-size:.74rem;color:var(--accent-ink);white-space:nowrap}
+table.fin td.lk{text-align:right}
+table.fin.fl-t{min-width:0}
+table.glance{min-width:0}
+table.fin th,table.fin td{padding:12px 18px}
+.table-scroll{border-radius:12px}
+
+/* ---------- shares: the merger ledger and the flood plate ---------- */
+.mech{list-style:none;border-top:2px solid var(--ink)}
+.mech li{display:grid;grid-template-columns:8.6rem minmax(0,1fr);gap:6px 24px;padding:18px 4px;border-bottom:1px solid var(--line);transition:background .3s var(--ease)}
+.mech li:hover{background:var(--tint)}
+.mech-d{font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;font-weight:500;color:var(--accent-ink);line-height:1.5;padding-top:3px}
+.mech-t{font-size:.93rem;line-height:1.62}
+.mech-t b,.cal-t b{font-weight:800;color:var(--ink);margin-right:.35em;letter-spacing:-.01em}
+.flood{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.8vw,34px)}
+.flood .mini-h{margin-top:0}
+.fl{--p:10.5px}
+.fl-row{display:grid;grid-template-columns:15.5rem minmax(0,1fr) 4.4rem;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.fl-row:first-child{border-top:0}
+.fl-l b{display:block;font-weight:700;color:var(--ink);font-size:.9rem;line-height:1.25}
+.fl-l small{display:block;font-size:.72rem;line-height:1.35;color:var(--text-mid);margin-top:2px}
+.fl-bar{display:block;height:22px;width:calc(var(--n) * var(--p));max-width:100%;background:repeating-linear-gradient(90deg,var(--tk) 0 calc(var(--p) - 2px),transparent calc(var(--p) - 2px) var(--p));transform-origin:left center;transition:transform 1.4s var(--ease)}
+.fl-ink{--tk:var(--ink)}.fl-ink2{--tk:oklch(.46 .006 195)}.fl-amb{--tk:var(--accent-2)}.fl-verm{--tk:var(--accent)}.fl-verm2{--tk:oklch(.78 .11 33.7)}.fl-ring{--tk:oklch(.74 .006 195)}
+.fl-v{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;text-align:right;color:var(--ink)}
+.fl-row:nth-child(2) .fl-bar{transition-delay:.08s}.fl-row:nth-child(3) .fl-bar{transition-delay:.16s}.fl-row:nth-child(4) .fl-bar{transition-delay:.24s}.fl-row:nth-child(5) .fl-bar{transition-delay:.32s}.fl-row:nth-child(6) .fl-bar{transition-delay:.4s}
+
+/* ---------- the calendar ledger ---------- */
+.rec-head{margin-bottom:clamp(26px,4vw,46px)}
+.cal{list-style:none}
+.cal-m{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:12px clamp(18px,2.4vw,32px);padding:22px 0 14px;border-top:2px solid var(--ink)}
+.cal-h{font-weight:800;font-size:clamp(2rem,4.6vw,3.7rem);line-height:.9;letter-spacing:-.05em;color:var(--ink);margin-top:2px}
+.cal-l{list-style:none}
+.cal-l li{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:4px 20px;padding:13px 6px;border-bottom:1px solid oklch(1 0 0 / .85);transition:background .25s var(--ease)}
+.cal-l li:last-child{border-bottom:0}
+.cal-l li:hover{background:oklch(1 0 0 / .55)}
+.cal-d{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--accent-ink);line-height:1.6;padding-top:2px}
+.cal-t{font-size:.93rem;line-height:1.62}
+
+/* ---------- disclosures: the gravest band. Heavier type, a tighter measure, no colour that is louder than the words ---------- */
+.dis h2,.dis .lead{color:#fff}
+.dis .lead{color:oklch(.84 .008 195)}
+.dis h2{font-size:clamp(2.2rem,4.6vw,3.7rem)}
+.dis-head{align-self:start}
+.gc{border:1px solid var(--line-d);background:oklch(.165 .012 195.9);padding:clamp(22px,3.2vw,40px)}
+.gc-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2-lt);margin-bottom:16px}
+.gc-k .src-l{text-transform:none;letter-spacing:0;font-size:.95em}
+.gc-q p{font-size:clamp(1.05rem,1.55vw,1.25rem);line-height:1.62;font-weight:500;color:#fff;max-width:60ch}
+.gc-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,3vw,40px);margin-top:26px;padding-top:22px;border-top:1px solid var(--line-d)}
+.gc-h{font-family:var(--sans);font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:oklch(.78 .008 195);margin-bottom:9px}
+.gc-pair p{font-size:.92rem;line-height:1.62;color:oklch(.9 .006 195)}
+.gc-f{margin-top:22px;font-size:.86rem;color:oklch(.78 .008 195)}
+.dis-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4.4vw,64px)}
+.dis-i{display:grid;grid-template-columns:3.1rem minmax(0,1fr);padding:26px 0 24px;border-top:1px solid var(--line-d)}
+.dis-n{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--accent-2-lt);padding-top:6px}
+.dis-b h3{color:#fff;font-weight:800;font-size:1.2rem;letter-spacing:-.025em;margin-bottom:9px;line-height:1.2}
+.dis-b p{font-size:.9rem;line-height:1.68;color:oklch(.86 .007 195);max-width:60ch}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,44px)}
+.contact-col p{margin-bottom:6px}
+.contact-col address{font-style:normal;font-size:.95rem;line-height:1.7;color:var(--text)}
+.contact-col .doc-l{font-size:.82rem;display:inline-flex;align-items:center;min-height:36px}
+
+/* ---------- footer ---------- */
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:22px 40px;flex-wrap:wrap}
+.footer-logo img{width:150px;height:auto}
+.footer-links{list-style:none;display:flex;flex-wrap:wrap;gap:4px 26px}
+.footer-links a{font-size:.86rem;color:oklch(.86 .008 195);transition:color .2s var(--ease)}
+.footer-links a:hover{color:#fff}
+
+/* ---------- amplification pass (impeccable bolder): scale, weight contrast, one focal idea per fold. No new hue; motion is transitions from the .reveal gate plus the hero loop inside #hero-motif ---------- */
+/* hero: a bigger line, a wider column for it, a first fact that leads, a scan with a trailing glow */
+.hero{min-height:clamp(620px,92vh,880px)}
+.hero-grid{grid-template-columns:minmax(0,1.62fr) minmax(0,.78fr);gap:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(2.7rem,6.3vw,5.9rem);line-height:.94;letter-spacing:-.045em;max-width:none}
+.hero .lead{font-size:clamp(1.02rem,1.45vw,1.18rem);max-width:54ch}
+.hf:first-child .hf-v{font-size:clamp(2.5rem,4.4vw,3.9rem)}
+.hf:first-child{padding-top:22px}
+.hf-flag{border-top-color:oklch(.96 .004 195 / .55)}
+.hero-owl{width:min(72vw,860px);opacity:.075}
+.motif-scan{width:150px;transform:translateX(-12vw);opacity:.9;
+  background:linear-gradient(90deg,transparent 0,oklch(0.633 0.206 33.7 / 0.10) 88%,var(--accent-2) 88%,var(--accent-2) calc(88% + 2px),transparent calc(88% + 2px));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+@keyframes cy-scan{0%{transform:translateX(-12vw)}100%{transform:translateX(106vw)}}
+
+/* folios: an oversized weight-200 numeral whose baseline carries the sweeping hairline */
+.folio{align-items:end;gap:clamp(12px,1.6vw,22px);margin-bottom:clamp(34px,5vw,64px)}
+.folio-n{font-weight:200;font-size:clamp(3.4rem,7.6vw,6.4rem);line-height:.78;letter-spacing:-.06em;color:var(--ink)}
+.folio-t,.folio-s{padding-bottom:.3rem}
+.folio-rule{height:3px;margin-bottom:.7rem}
+.sec-dark .folio-n{color:oklch(.96 .004 195)}
+.js .reveal:not(.in) .folio-n{opacity:0;transform:translateY(.22em)}
+.folio-n{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+
+/* section heads */
+h2{font-size:clamp(2.2rem,4.8vw,4.2rem);line-height:1;max-width:17ch}
+header.s12 h2{max-width:30ch}
+.pull p{font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.14;max-width:20ch}
+.pull{border-top-width:8px}
+.roster li:hover .mono-i{background:var(--accent-ink)}
+.mono-i{transition:background .25s var(--ease)}
+
+/* plates: thicker bars, heavier figures, a printed offset edge */
+.plate,.vis .fig-cluster,.fig-chart,.fig-scan{box-shadow:7px 7px 0 var(--tint-2)}
+.sec-tint .plate{box-shadow:7px 7px 0 oklch(1 0 0 / .85)}
+.rv-track{height:20px}
+.rv-l{font-size:.82rem;font-weight:500}
+.rv-v{font-size:.98rem;font-weight:700}
+.rv-gh{margin-bottom:9px}
+.rv-g+.rv-g{margin-top:20px}
+
+/* the flood plate becomes a dark inset: the one place the count is the whole picture */
+.flood{background-color:var(--deep);border:0;border-radius:6px;color:oklch(.9 .006 195);box-shadow:9px 9px 0 var(--tint-2)}
+.flood .mini-h{color:#fff;border-top-color:oklch(.96 .004 195)}
+.fl{--p:10.5px}
+.fl-row{border-top-color:var(--line-d);padding:12px 0}
+.fl-l b{color:#fff;font-size:.95rem}
+.fl-l small{color:oklch(.78 .008 195)}
+.fl-bar{height:28px}
+.fl-v{color:#fff;font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.flood .fl-ink{--tk:oklch(.96 .004 195)}
+.flood .fl-ink2{--tk:oklch(.74 .006 195)}
+.flood .fl-amb{--tk:var(--accent-2)}
+.flood .fl-verm{--tk:var(--accent)}
+.flood .fl-verm2{--tk:oklch(.8 .1 33.7)}
+.flood .fl-ring{--tk:oklch(.52 .006 195)}
+.flood .plate-cap{color:oklch(.8 .008 195)}
+.flood .src-l{color:var(--accent-lt)}
+
+/* the calendar: month rules draw in, a flag tab marks each start, entries file in */
+.cal-m{position:relative;border-top:0;padding:30px 0 16px;grid-template-columns:minmax(0,2.3fr) minmax(0,9.7fr)}
+.cal-m::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);transform-origin:left center;transition:transform 1.3s var(--ease)}
+.cal-m::after{content:"";position:absolute;left:0;top:-2px;width:72px;height:6px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transform-origin:left center;transition:transform .7s var(--ease) .45s}
+.js .cal-m.reveal:not(.in)::before,.js .cal-m.reveal:not(.in)::after{transform:scaleX(0)}
+.cal-h{font-size:clamp(2.7rem,6.8vw,5.8rem);letter-spacing:-.055em}
+.cal-d::before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;background:var(--accent);vertical-align:.08em}
+.cal-l li{transition:background .25s var(--ease),opacity .7s var(--ease),transform .7s var(--ease)}
+.js .cal-m.reveal:not(.in) .cal-l li{opacity:0;transform:translateY(12px)}
+.cal-l li:nth-child(2){transition-delay:0s,.07s,.07s}.cal-l li:nth-child(3){transition-delay:0s,.14s,.14s}.cal-l li:nth-child(4){transition-delay:0s,.21s,.21s}.cal-l li:nth-child(5){transition-delay:0s,.28s,.28s}.cal-l li:nth-child(1){transition-delay:0s,.2s,.2s}
+
+/* disclosures: the gravest band, heavier and larger, still without a colour field */
+main>section.dis{padding:clamp(88px,11vw,156px) 0}
+.dis h2{font-size:clamp(2.6rem,5.8vw,5rem);line-height:.96}
+.gc{border-top:1px solid oklch(1 0 0 / .2);background:transparent;padding-left:0;padding-right:0}
+.gc-q p{font-size:.95rem;line-height:1.68;font-weight:400;color:oklch(.86 .007 195)}
+.dis-i{grid-template-columns:4.4rem minmax(0,1fr);padding:32px 0 30px;border-top-color:oklch(1 0 0 / .2)}
+.dis-n{font-family:var(--sans);font-size:2.1rem;font-weight:200;letter-spacing:-.04em;line-height:1;color:oklch(.96 .004 195);padding-top:0;font-variant-numeric:tabular-nums}
+.dis-b h3{font-size:1.4rem;font-weight:800}
+.dis-b p{font-size:.93rem}
+.dis .folio-rule{opacity:.9}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .fl{--p:7px}
+  .fl-row{grid-template-columns:12rem minmax(0,1fr) 4rem}
+  .earn-list div{grid-template-columns:7.4rem minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .mag>*,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:1 / -1}
+  .wave-motif svg path:nth-child(n+10):nth-child(-n+17),.wave-motif svg path:nth-child(20),.wave-motif svg path:nth-child(23){stroke:oklch(.86 .012 195);stroke-opacity:.15}
+  .wave-motif svg path:nth-child(n+34):nth-child(-n+37){stroke:var(--accent);stroke-opacity:.85}
+  h2{max-width:22ch}
+  .hero{min-height:0}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-owl{right:-30vw;width:110vw;opacity:.06}
+  .pull{align-self:start}
+  .dis-list{grid-template-columns:1fr}
+  .gc-pair,.contact-grid{grid-template-columns:1fr}
+  .cal-m{grid-template-columns:1fr;gap:6px}
+  .cal-h{font-size:clamp(2.2rem,11vw,3.2rem)}
+}
+@media (max-width:700px){
+  .folio{grid-template-columns:auto minmax(0,1fr) minmax(24px,.5fr);row-gap:4px}
+  .folio-s{grid-column:1 / -1;text-align:left;order:4}
+  .fl{--p:3.5px}
+  .fl-row{grid-template-columns:1fr 4rem;gap:4px 10px}
+  .fl-l{grid-column:1 / -1}
+  .rv-row,.rv-axis,.rv-cash .rv-row,.rv-cash .rv-axis{grid-template-columns:4.7rem minmax(0,1fr) 3.4rem;gap:8px}
+  .rv-cash .rv-row,.rv-cash .rv-axis{grid-template-columns:5.9rem minmax(0,1fr) 3.4rem}
+  .earn-list div{grid-template-columns:1fr;gap:4px}
+  .mech li{grid-template-columns:1fr;gap:4px;padding:16px 2px}
+  .cal-l li{grid-template-columns:1fr;gap:3px;padding:12px 2px}
+  .dis-i{grid-template-columns:3.1rem minmax(0,1fr)}
+  .dis-n{font-size:1.6rem}
+  .fl-bar{height:22px}
+  .fl-v{font-size:1.05rem}
+  .plate,.vis .fig-cluster,.fig-chart,.fig-scan,.flood{box-shadow:5px 5px 0 var(--tint-2)}
+  .sec-tint .plate{box-shadow:5px 5px 0 oklch(1 0 0 / .85)}
+  .steps li{grid-template-columns:1.4rem 4.8rem minmax(0,1fr)}
+  .hero h1{font-size:clamp(2.5rem,12.4vw,3.7rem)}
+  .hf:first-child .hf-v{font-size:clamp(2.3rem,11vw,3rem)}
+  table.fin{min-width:0}
+  table.fin:not(.cmp) thead{display:none}
+  table.fin caption{white-space:normal}
+  table.fin:not(.cmp) tr{display:block;padding:12px 6px;border-bottom:1px solid var(--line)}
+  table.fin:not(.cmp) th[scope=row]{display:block;padding:0 0 6px;border:0}
+  table.fin:not(.cmp) td{display:flex;justify-content:space-between;gap:16px;padding:4px 0;border:0;text-align:right}
+  table.fin:not(.cmp) td::before{content:attr(data-label);font-family:var(--sans);font-size:.72rem;color:var(--text-mid);text-align:left;white-space:normal}
+  table.fin td.terms{display:block;text-align:left}
+  table.fin td.terms::before{display:block;margin-bottom:2px}
+  table.fin td.lk{display:block;text-align:left}
+  table.fin td.lk::before{display:none}
+  table.fin td.lk .doc-l{display:inline-flex;align-items:center;min-height:44px}
+  table.cmp{min-width:0;font-size:.74rem}
+  table.cmp th,table.cmp td{padding:9px 6px}
+  table.cmp th[scope=row]{font-size:.76rem;line-height:1.3}
+  table.cmp td.num{font-size:.74rem;padding-left:2px;padding-right:8px}
+  table.cmp thead th{font-size:.7rem;padding:10px 6px;padding-right:8px}
+  table.cmp thead th small{display:none}
+  table.cmp thead th{white-space:nowrap}
+  .table-scroll{overflow-x:auto}
+  table.fl-t tr{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px}
+  table.fl-t th[scope=row]{grid-column:2;grid-row:1;padding-bottom:2px}
+  table.fl-t td.d{grid-column:1;grid-row:1}
+  table.fl-t td.d::before{display:none}
+  table.fl-t td.terms{grid-column:1 / -1}
+  table.fl-t td.terms::before{display:none}
+  table.fl-t td.lk{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){
+  .motif-rule,.motif-grow,.motif-edge,.fl-bar,.folio-n,.cal-l li,.cal-m::before,.cal-m::after,.mono-i{transition:none!important}
+  .js .reveal:not(.in) .folio-n,.js .cal-m.reveal:not(.in) .cal-l li{opacity:1;transform:none}
+  .js .cal-m.reveal:not(.in)::before,.js .cal-m.reveal:not(.in)::after{transform:none}
+  .js .reveal:not(.in) .motif-rule,.js .reveal:not(.in) .motif-grow{transform:none}
+  .js .reveal:not(.in) .motif-edge{stroke-dashoffset:0}
+  .motif-scan{display:none}
+}
+
+/* ===== 2026-10-28 marketing-led revision: category, performance, validation, investor information ===== */
+.hf-gartner .hf-v{color:var(--accent-2-lt);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.02em}
+.steps-5{max-width:64ch}
+.steps-5 li{grid-template-columns:1.6rem 10.5rem minmax(0,1fr)}
+.rv-ink2{background:oklch(.62 .008 195)}
+.rv-q .rv-row,.rv-y .rv-row,.rv-gm .rv-row{grid-template-columns:5rem minmax(0,1fr) 5.2rem}
+.kpi{padding:18px 0 16px;border-top:2px solid var(--ink)}
+.kpi-v{font-weight:800;font-size:clamp(2.1rem,3.6vw,3rem);line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi-k{margin-top:8px;color:var(--text-mid);font-size:.95rem;line-height:1.5}
+.statements{margin-top:clamp(18px,3vw,36px);padding-top:clamp(18px,2.4vw,28px);border-top:1px solid var(--line)}
+
+/* validation: the signature band. A quiet network field with one coordinated cluster, the banners' visual language. */
+.val{position:relative;overflow:hidden}
+.val>.wrap{position:relative;z-index:1}
+.val-net{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55}
+.val-net svg{width:100%;height:100%;display:block;max-width:none}
+.n-e{stroke:oklch(.98 .009 33.7 / .13);stroke-width:1}
+.n-n{fill:oklch(.98 .009 33.7 / .32)}
+.n-c{stroke:var(--accent);stroke-opacity:.75;stroke-width:1.2;stroke-dasharray:var(--len);stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease)}
+.n-f{fill:var(--accent)}
+.n-s{fill:var(--accent-2);stroke:var(--accent);stroke-width:1.6}
+.val h2{color:#fff;max-width:22ch}
+.val h2 .lt{color:oklch(.86 .01 195)}
+.val .mini-h{color:var(--accent-2-lt)}
+.val-gartner{padding:26px 26px 22px;border:1px solid oklch(.98 .009 33.7 / .18);border-top:3px solid var(--accent);background:linear-gradient(160deg,oklch(.20 .02 33.7 / .85),oklch(.164 .014 195.9 / .92));align-self:start}
+.vg-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2-lt)}
+.vg-v{margin-top:12px;font-weight:800;font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:1;letter-spacing:-.035em;color:#fff}
+.vg-v2{margin-top:22px;font-size:clamp(1.4rem,2.3vw,1.9rem)}
+.vg-t{margin-top:10px;color:oklch(.90 .006 195);line-height:1.55}
+.vg-legal{margin-top:20px;padding-top:12px;border-top:1px solid oklch(.98 .009 33.7 / .16);font-size:.74rem;line-height:1.5;color:oklch(.80 .006 195)}
+.val-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,36px)}
+.val-l{list-style:none;margin-top:12px}
+.val-l li{padding:13px 0;border-top:1px solid oklch(.98 .009 33.7 / .14);color:oklch(.90 .006 195);line-height:1.55}
+.val-l li b{color:#fff;font-weight:700}
+.logos{margin-top:clamp(18px,3vw,34px);padding-top:clamp(20px,2.6vw,30px);border-top:1px solid oklch(.98 .009 33.7 / .18)}
+.logos-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2-lt)}
+.logos-l{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,3vw,44px);align-items:center;margin-top:18px}
+.logos-l img{display:block;width:100%;max-width:170px;height:auto;max-height:46px;object-fit:contain;filter:brightness(0) invert(1);opacity:.86;margin:0 auto}
+.logos-n{margin-top:16px;font-size:.78rem;color:oklch(.80 .006 195);max-width:80ch}
+
+/* investor information */
+.inv-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.inv-c{display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);box-shadow:0 1px 0 var(--line),0 14px 30px -24px oklch(.26 .005 195 / .45)}
+.inv-alert{border-top-color:var(--accent)}
+.inv-n{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--accent-ink)}
+.inv-c h3{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.inv-c p{color:var(--text-mid);line-height:1.5;flex:1}
+.inv-c .btn{align-self:flex-start}
+.cal-news .cal-h{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+#investors .contact-grid{margin-top:clamp(18px,3vw,34px);padding-top:clamp(18px,2.4vw,28px);border-top:1px solid var(--line)}
+
+@media (max-width:1100px){
+  .inv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .val-cols{grid-template-columns:minmax(0,1fr)}
+  .logos-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .val-net{opacity:.35}
+}
+@media (max-width:700px){
+  .inv-grid{grid-template-columns:minmax(0,1fr)}
+  .steps-5 li{grid-template-columns:1.4rem minmax(0,1fr)}
+  .steps-5 .step-t{grid-column:2}
+  .logos-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv-q .rv-row,.rv-y .rv-row,.rv-gm .rv-row{grid-template-columns:4.2rem minmax(0,1fr) 4.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .n-c{transition:none}
+}
+.rv-q .rv-axis,.rv-y .rv-axis,.rv-gm .rv-axis{grid-template-columns:5rem minmax(0,1fr) 5.2rem}
+@media (max-width:700px){.rv-q .rv-axis,.rv-y .rv-axis,.rv-gm .rv-axis{grid-template-columns:4.2rem minmax(0,1fr) 4.6rem}}
+.rv-q .rv-track,.rv-y .rv-track,.rv-gm .rv-track{background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 50%)}
+.n-s{transform-box:fill-box;transform-origin:center}
+@keyframes netpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.6)}}
+.motif-pulse{animation:netpulse 3.2s var(--ease) infinite}
+@media (prefers-reduced-motion:reduce){.motif-pulse{animation:none}}
+.logos-l li:nth-child(2) img{max-width:240px;max-height:40px}
+/* mc:surface */
+/* Cyabra surface system. Derived from the signature (a flood of lines with one flagged bundle) and the magazine grid: each band carries column ticks at the 12-column
+   boundaries (the printer's marks of a layout), so the grid the page is built on is visible at the top edge of every spread.
+   Polarity: printed dark marks and a head wash on white stock, BLIND WHITE baseline ruling on tinted stock, negative marks and guides on dark.
+   Every stock sets background-image, -size, -position and -repeat as index-aligned lists (the longhands are required: size, position and repeat are
+   not valid inside a background-image list). Do not reorder the layers. No ruling or pattern ever sits behind a data table: tables sit on --card.
+   Five distinct stocks: white, tint, hero (vermilion and amber fields), gravest (guides and vignette), footer. */
+:root{
+  --sheet-edge: oklch(0.40 0.144 33.7 / 0.28);
+  --blind:      oklch(1 0 0 / 0.42);
+  --blind-k:    oklch(1 0 0 / 0.9);
+  --sheet-neg:  oklch(0.98 0.009 33.7 / 0.055);
+  --tick:       oklch(0.26 0.005 195 / 0.30);
+  --tick-neg:   oklch(0.86 0.076 33.7 / 0.5);
+  --guide-neg:  oklch(1 0 0 / 0.05);
+}
+
+/* white stock: column ticks on top, a head wash from tint to paper over 240px under them */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px calc(100% / 12)),
+    linear-gradient(var(--tick),var(--tick)),
+    linear-gradient(to bottom, var(--tint) 0, var(--paper) 240px);
+  background-size:
+    min(1180px, 100% - 44px) 9px,
+    1px 9px,
+    100% 240px;
+  background-position:
+    center top,
+    calc(50% + min(590px, 50% - 22px)) top,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat;
+}
+
+/* tinted stock: BLIND WHITE ruling (a baseline every 28px and a heavier rule every 140px) under the column ticks */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px calc(100% / 12)),
+    linear-gradient(var(--tick),var(--tick)),
+    repeating-linear-gradient(180deg, var(--blind-k) 0 2px, transparent 2px 140px),
+    repeating-linear-gradient(180deg, var(--blind) 0 1px, transparent 1px 28px);
+  background-size:
+    min(1180px, 100% - 44px) 9px,
+    1px 9px,
+    auto,
+    auto;
+  background-position:
+    center top,
+    calc(50% + min(590px, 50% - 22px)) top,
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    repeat,
+    repeat;
+}
+
+/* hero: a vermilion field behind the facts column, an amber one low left, a horizon glow under a flood meter (a strip of grey ticks with one taller vermilion run: the signal above the flood), a near-black vertical fall; negative column ticks on top */
+.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    repeating-linear-gradient(90deg, var(--tick-neg) 0 1px, transparent 1px calc(100% / 12)),
+    linear-gradient(var(--tick-neg),var(--tick-neg)),
+    repeating-linear-gradient(90deg, var(--accent) 0 2px, transparent 2px 10px),
+    repeating-linear-gradient(90deg, oklch(0.9 0.012 195 / 0.28) 0 1px, transparent 1px 10px),
+    radial-gradient(54% 74% at 86% 26%, oklch(0.633 0.206 33.7 / 0.24), transparent 70%),
+    radial-gradient(42% 56% at 4% 104%, oklch(0.825 0.168 80.8 / 0.13), transparent 70%),
+    radial-gradient(90% 34% at 50% 108%, oklch(0.633 0.206 33.7 / 0.17), transparent 72%),
+    linear-gradient(180deg, oklch(0.215 0.018 195.9) 0, var(--deep) 68%);
+  background-size:
+    min(1180px, 100% - 44px) 9px,
+    1px 9px,
+    100px 26px,
+    min(1180px, 100% - 44px) 14px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    center top,
+    calc(50% + min(590px, 50% - 22px)) top,
+    calc(50% - min(590px, 50% - 22px) + 54%) calc(100% - 28px),
+    center calc(100% - 28px),
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
+}
+
+/* gravest band: its own stock. The darkest near-black, a vignette that darkens the edges, the twelve column guides running the full height in negative, no colour field */
+.sec-dark.sec-dark-2{
+  background-color:var(--deep-2);
+  background-image:
+    repeating-linear-gradient(90deg, var(--tick-neg) 0 1px, transparent 1px calc(100% / 12)),
+    linear-gradient(var(--tick-neg),var(--tick-neg)),
+    radial-gradient(ellipse 130% 70% at 50% 0%, transparent 0, transparent 38%, oklch(0.085 0.01 195.9 / 0.72) 100%),
+    repeating-linear-gradient(90deg, var(--guide-neg) 0 1px, transparent 1px calc(100% / 12));
+  background-size:
+    min(1180px, 100% - 44px) 9px,
+    1px 9px,
+    100% 100%,
+    min(1180px, 100% - 44px) 100%;
+  background-position:
+    center top,
+    calc(50% + min(590px, 50% - 22px)) top,
+    0 0,
+    center top;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
+}
+
+footer{
+  background-color:var(--deep-2);
+  background-image:
+    linear-gradient(90deg, var(--accent-2), var(--accent)),
+    linear-gradient(180deg, transparent 0, oklch(0.105 0.011 195.9) 100%);
+  background-size:
+    100% 2px,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat;
+}
+
+/* the flood plate inset: near-black, a vermilion field at its right edge, a lighter fall; negative ruling only (never under a table) */
+.flood{
+  background-image:
+    radial-gradient(52% 90% at 100% 0%, oklch(0.633 0.206 33.7 / 0.20), transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, oklch(0.825 0.168 80.8 / 0.09), transparent 72%),
+    linear-gradient(180deg, oklch(0.215 0.018 195.9) 0, var(--deep) 72%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    0 0,
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat;
+}
+
+.table-scroll{background:var(--card)}   /* table cells are transparent; never paint a band behind data */
+
+@media print{
+  .sec-white,.sec-tint,.sec-dark,.sec-dark.sec-dark-2,footer{background-image:none}
+  .flood{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb}
+  .flood *{color:#111!important}
+}
+@media (forced-colors:active){
+  /* background-image is dropped here too; the bands keep their system colours and the ticks simply disappear */
+  .sec-white,.sec-tint,.sec-dark,.sec-dark.sec-dark-2,.flood,footer{background-image:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Cyabra, Inc. Official investor relations: <a href="https://invest.cyabra.com/" target="_blank" rel="noopener">invest.cyabra.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Cyabra" width="238" height="82"></span><span class="nav-tick">Nasdaq: CYAB</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#validation">Validation</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="#disclosures">Disclosures</a></li>
+        <li><a class="btn btn-primary" href="#investors">Investor alerts <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ 00 HERO (dark, wave field): the category in one line, then four proof points (growth, margin, recurring revenue, Gartner). Primary CTA is the investor presentation; disclosures stay one click away in the nav and the footer. ============ -->
+<section id="hero" class="hero sec-dark" aria-labelledby="hero-h">
+  <div id="hero-motif" class="wave-motif" aria-hidden="true"><i class="motif-scan"></i></div>
+  <img class="hero-owl" src="img/owl-aura.png" alt="" width="1100" height="1099" aria-hidden="true">
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Cyabra, Inc. &middot; Nasdaq: CYAB</p>
+        <h1 id="hero-h" class="reveal" style="--d:.05s">AI-powered <b>narrative intelligence</b></h1>
+        <p class="lead reveal" style="--d:.1s">Cyabra&rsquo;s platform analyzes actors, behaviors and content across digital platforms to detect harmful narrative activity, coordinated manipulation and inauthentic accounts, map emerging narratives and enable evidence-based responses for governments and enterprises. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/42/cyabra-recognized-as-a-market-shaper-in-the-inaugural-june-2026-gartner-emerging-market-quadrant-for-narrative-intelligence-startup-vendors-as-ai-driven-manipulation-reshapes-digital-trust" target="_blank" rel="noopener">Release, Jul&nbsp;1, 2026</a></p>
+        <div class="hero-cta reveal" style="--d:.15s">
+          <a class="btn btn-primary-light" href="https://ir.cyabra.com/news-events/presentations" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&nearr;</span></a>
+          <a class="btn btn-ghost-light" href="#performance">Explore Quarterly Results <span class="arw" aria-hidden="true">&darr;</span></a>
+          <button class="btn btn-ghost-light hero-pause" type="button" data-motif-toggle>Pause motion</button>
+        </div>
+      </div>
+      <div class="hero-facts reveal" style="--d:.18s">
+        <div class="hf">
+          <span class="hf-v">+39%</span>
+          <span class="hf-k">second-quarter 2026 revenue against the second quarter of 2025: $1.9M against $1.3M, the highest quarter in the company&rsquo;s history <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></span>
+        </div>
+        <div class="hf">
+          <span class="hf-v">85%</span>
+          <span class="hf-k">gross margin for 2025, up from 81% in 2024 and 69% in 2023, as the company presents it; about 84% in the second quarter of 2026 <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></span>
+        </div>
+        <div class="hf">
+          <span class="hf-v">$8.1M</span>
+          <span class="hf-k">annualized recurring revenue at Jun&nbsp;30, 2026, up 29% from $6.3M a year earlier (a company-defined measure, not GAAP) <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a></span>
+        </div>
+        <div class="hf hf-gartner">
+          <span class="hf-v">Market Shaper</span>
+          <span class="hf-k">in the inaugural June 2026 Gartner&reg; Emerging Market Quadrant for Narrative Intelligence &ndash; Startup Vendors, as announced by the company <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/42/cyabra-recognized-as-a-market-shaper-in-the-inaugural-june-2026-gartner-emerging-market-quadrant-for-narrative-intelligence-startup-vendors-as-ai-driven-manipulation-reshapes-digital-trust" target="_blank" rel="noopener">Release, Jul&nbsp;1, 2026</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 THE CATEGORY (white stock): what narrative intelligence is, the five things the platform establishes, how it is delivered. Platform first; the services line is not featured (the company describes subscription as the majority of revenue). ============ -->
+<section id="platform" class="sec-white mag-sec" aria-labelledby="biz-h">
+  <div class="wrap">
+    <div class="folio reveal"><span class="folio-n">01</span><span class="folio-t">The category</span><i class="folio-rule motif-rule" aria-hidden="true"></i><span class="folio-s">AI-powered narrative intelligence</span></div>
+    <div class="mag">
+      <header class="s7 reveal">
+        <h2 id="biz-h"><span class="lt">Who is driving a narrative,</span> how it spreads, <span class="lt">and whether it is</span> authentic</h2>
+        <p class="lead">Narrative intelligence builds on the social listening tools organizations already use, adding an understanding of authenticity, influence and coordinated behavior, as Cyabra&rsquo;s CEO describes it. Cyabra&rsquo;s platform serves public-sector, national security, enterprise, communications and risk teams. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/42/cyabra-recognized-as-a-market-shaper-in-the-inaugural-june-2026-gartner-emerging-market-quadrant-for-narrative-intelligence-startup-vendors-as-ai-driven-manipulation-reshapes-digital-trust" target="_blank" rel="noopener">Release, Jul&nbsp;1, 2026</a></p>
+        <ol class="steps steps-5">
+          <li><span class="step-n">1</span><span class="step-h">Authenticity</span><span class="step-t">Distinguishes authentic activity from inauthentic actors, bot networks and AI-generated content.</span></li>
+          <li><span class="step-n">2</span><span class="step-h">Coordination</span><span class="step-t">Reveals coordinated influence activity. Coordinated Activity Detection, launched Jul&nbsp;28, 2026, is an AI agent that applies Cyabra&rsquo;s analyst methodology and returns an evidence-backed verdict on every scan. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/45/cyabra-launches-ai-agent-that-automatically-investigates-coordinated-online-activity-and-delivers-a-verdict" target="_blank" rel="noopener">Release, Jul&nbsp;28</a></span></li>
+          <li><span class="step-n">3</span><span class="step-h">Impact</span><span class="step-t">Identifies the sources driving a narrative and how it is amplified and spreads.</span></li>
+          <li><span class="step-n">4</span><span class="step-h">Narrative intelligence</span><span class="step-t">Maps emerging narratives so teams can identify the signals they can actually trust.</span></li>
+          <li><span class="step-n">5</span><span class="step-h">Evidence-led mitigation</span><span class="step-t">Turns the evidence into a decision, which the company describes as whether to ignore, monitor or mitigate. <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a></span></li>
+        </ol>
+        <p class="tbl-note">Capabilities as the company describes them. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/42/cyabra-recognized-as-a-market-shaper-in-the-inaugural-june-2026-gartner-emerging-market-quadrant-for-narrative-intelligence-startup-vendors-as-ai-driven-manipulation-reshapes-digital-trust" target="_blank" rel="noopener">Release, Jul&nbsp;1, 2026</a> <a class="src-l" href="https://cyabra.com/" target="_blank" rel="noopener">cyabra.com</a></p>
+      </header>
+      <div class="s5 vis">
+        <figure class="fig-scan reveal" style="--d:.08s">
+          <img src="img/scanner.webp" alt="Illustration from the company: an isometric scanner ring passing an amber and vermilion beam through floating social media posts" width="900" height="560" loading="lazy">
+          <figcaption>The company&rsquo;s own illustration of its scanning approach, from cyabra.com.</figcaption>
+        </figure>
+        <figure class="fig-cluster reveal" style="--d:.12s">
+          <svg class="cluster" viewBox="0 0 560 190" role="img" aria-label="Schematic: many scattered grey account dots, and a tight group of ten linked vermilion dots joined to one amber source dot, standing for networks of inauthentic accounts spreading a narrative among real ones." focusable="false"><circle class="cl-real" cx="254.7" cy="104.7" r="3"/><circle class="cl-real" cx="505.7" cy="89.4" r="3"/><circle class="cl-real" cx="284.2" cy="109.2" r="3"/><circle class="cl-real" cx="112.2" cy="96.9" r="3"/><circle class="cl-real" cx="64.1" cy="63.2" r="3"/><circle class="cl-real" cx="62.2" cy="145.2" r="3"/><circle class="cl-real" cx="382.9" cy="20.8" r="3"/><circle class="cl-real" cx="536.5" cy="170.3" r="3"/><circle class="cl-real" cx="97.8" cy="16.4" r="3"/><circle class="cl-real" cx="295.1" cy="23.6" r="3"/><circle class="cl-real" cx="115.2" cy="53.2" r="3"/><circle class="cl-real" cx="30.0" cy="89.2" r="3"/><circle class="cl-real" cx="248.4" cy="150.5" r="3"/><circle class="cl-real" cx="290.2" cy="117.7" r="3"/><circle class="cl-real" cx="279.9" cy="121.3" r="3"/><circle class="cl-real" cx="257.3" cy="59.1" r="3"/><circle class="cl-real" cx="544.8" cy="175.3" r="3"/><circle class="cl-real" cx="461.0" cy="128.7" r="3"/><circle class="cl-real" cx="181.7" cy="51.2" r="3"/><circle class="cl-real" cx="167.8" cy="25.4" r="3"/><circle class="cl-real" cx="464.4" cy="76.6" r="3"/><circle class="cl-real" cx="523.7" cy="151.3" r="3"/><circle class="cl-real" cx="14.3" cy="48.0" r="3"/><circle class="cl-real" cx="498.3" cy="90.1" r="3"/><circle class="cl-real" cx="535.6" cy="78.4" r="3"/><circle class="cl-real" cx="52.9" cy="116.0" r="3"/><circle class="cl-real" cx="60.4" cy="67.9" r="3"/><circle class="cl-real" cx="526.9" cy="136.8" r="3"/><circle class="cl-real" cx="76.8" cy="53.9" r="3"/><circle class="cl-real" cx="67.8" cy="23.7" r="3"/><circle class="cl-real" cx="311.5" cy="86.5" r="3"/><circle class="cl-real" cx="115.4" cy="132.6" r="3"/><circle class="cl-real" cx="83.7" cy="118.3" r="3"/><circle class="cl-real" cx="76.0" cy="82.2" r="3"/><circle class="cl-real" cx="127.2" cy="57.7" r="3"/><circle class="cl-real" cx="530.5" cy="144.2" r="3"/><circle class="cl-real" cx="175.8" cy="157.3" r="3"/><circle class="cl-real" cx="126.1" cy="77.9" r="3"/><circle class="cl-real" cx="468.5" cy="118.0" r="3"/><circle class="cl-real" cx="67.4" cy="174.3" r="3"/><circle class="cl-real" cx="127.4" cy="55.8" r="3"/><circle class="cl-real" cx="171.6" cy="25.9" r="3"/><circle class="cl-real" cx="61.9" cy="108.4" r="3"/><circle class="cl-real" cx="143.3" cy="111.4" r="3"/><circle class="cl-real" cx="211.7" cy="87.4" r="3"/><circle class="cl-real" cx="524.3" cy="92.4" r="3"/><circle class="cl-real" cx="319.7" cy="154.4" r="3"/><circle class="cl-real" cx="111.3" cy="39.0" r="3"/><circle class="cl-real" cx="497.3" cy="146.5" r="3"/><circle class="cl-real" cx="146.7" cy="44.7" r="3"/><circle class="cl-real" cx="407.4" cy="166.3" r="3"/><circle class="cl-real" cx="118.6" cy="167.9" r="3"/><line class="cl-edge motif-edge" x1="426.1" y1="70.4" x2="389.7" y2="139.5" style="--len:78"/><line class="cl-edge motif-edge" x1="426.1" y1="70.4" x2="341.8" y2="79.9" style="--len:85"/><line class="cl-edge motif-edge" x1="370.6" y1="105.4" x2="395.6" y2="136.5" style="--len:40"/><line class="cl-edge motif-edge" x1="370.6" y1="105.4" x2="420.4" y2="106.7" style="--len:50"/><line class="cl-edge motif-edge" x1="447.3" y1="107.3" x2="414.6" y2="132.6" style="--len:41"/><line class="cl-edge motif-edge" x1="395.6" y1="136.5" x2="363.8" y2="80.0" style="--len:65"/><line class="cl-edge motif-edge" x1="395.6" y1="136.5" x2="366.6" y2="77.8" style="--len:65"/><line class="cl-edge motif-edge" x1="389.7" y1="139.5" x2="341.8" y2="79.9" style="--len:76"/><line class="cl-edge motif-edge" x1="363.8" y1="80.0" x2="420.4" y2="106.7" style="--len:63"/><line class="cl-edge motif-edge" x1="420.4" y1="106.7" x2="366.6" y2="77.8" style="--len:61"/><line class="cl-edge motif-edge" x1="272.0" y1="102.0" x2="426.1" y2="70.4" style="--len:157"/><line class="cl-edge motif-edge" x1="272.0" y1="102.0" x2="370.6" y2="105.4" style="--len:99"/><line class="cl-edge motif-edge" x1="272.0" y1="102.0" x2="447.3" y2="107.3" style="--len:175"/><line class="cl-edge motif-edge" x1="272.0" y1="102.0" x2="395.6" y2="136.5" style="--len:128"/><line class="cl-edge motif-edge" x1="272.0" y1="102.0" x2="389.7" y2="139.5" style="--len:124"/><circle class="cl-fake" cx="426.1" cy="70.4" r="4.2"/><circle class="cl-fake" cx="370.6" cy="105.4" r="4.2"/><circle class="cl-fake" cx="447.3" cy="107.3" r="4.2"/><circle class="cl-fake" cx="395.6" cy="136.5" r="4.2"/><circle class="cl-fake" cx="389.7" cy="139.5" r="4.2"/><circle class="cl-fake" cx="363.8" cy="80.0" r="4.2"/><circle class="cl-fake" cx="414.6" cy="132.6" r="4.2"/><circle class="cl-fake" cx="420.4" cy="106.7" r="4.2"/><circle class="cl-fake" cx="341.8" cy="79.9" r="4.2"/><circle class="cl-fake" cx="366.6" cy="77.8" r="4.2"/><circle class="cl-src" cx="272.0" cy="102.0" r="6.5"/></svg>
+          <figcaption>Schematic of what the platform looks for: a coordinated network of accounts amplifying one source among organic activity. Illustrative; it shows no data.</figcaption>
+        </figure>
+      </div>
+
+      <div class="s7 earn reveal" style="--d:.06s">
+        <h3 class="mini-h">How the platform is delivered</h3>
+        <dl class="earn-list">
+          <div><dt>Platform subscription</dt><dd>Customers subscribe to the platform, typically for several months to three years and usually paying in advance. Subscription revenue accounts for a majority of total revenues. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026107694/ea0307932-s1_cyabra.htm" target="_blank" rel="noopener">S-1 Oct&nbsp;8, Risk Factors</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a></dd></div>
+          <div><dt>On-premises licence</dt><dd>Where a customer, particularly a government agency, hosts the platform on its own servers, a two- to three-year licence. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a></dd></div>
+          <div><dt>API and partners</dt><dd>Delivered as SaaS and by API, sold directly and through partners and resellers. Since the second quarter those routes include Carahsoft Technology Corp. for U.S. government agencies and Onclusive, Inc. <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></dd></div>
+        </dl>
+      </div>
+      <div class="s5 reveal">
+        <figure class="fig-chart">
+          <img src="img/product-chart.webp" alt="A line and area chart titled Mentions Activity by Source, from the company's platform, showing sample mention counts from X, Facebook, TikTok, VK and Instagram over seven days in December" width="900" height="344" loading="lazy">
+          <figcaption>A sample view from the platform as shown on cyabra.com: mentions by source over seven days. Interface screenshot with sample data, not a reported result.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 BUSINESS PERFORMANCE (tint stock): like-for-like quarter, the annual run, the margin progression with each period labelled by source, ARR and contracted revenue; full statements follow, as filed. ============ -->
+<section id="performance" class="sec-tint mag-sec" aria-labelledby="num-h">
+  <div class="wrap">
+    <div class="folio reveal"><span class="folio-n">02</span><span class="folio-t">Business performance</span><i class="folio-rule motif-rule" aria-hidden="true"></i><span class="folio-s">US dollars</span></div>
+    <div class="mag">
+      <header class="s12 reveal">
+        <h2 id="num-h"><span class="lt">Record second-quarter revenue,</span> up 39% <span class="lt">on a high-margin platform</span></h2>
+        <p class="lead">Revenue was $1.9M in the second quarter of 2026 against $1.3M in the second quarter of 2025. The company attributes the growth to new customer wins and higher revenue from existing customers; growth was 12% in the first quarter of 2026. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></p>
+      </header>
+
+      <div class="s6 plate reveal">
+        <h3 class="mini-h">Second quarter, year over year</h3>
+        <div class="rv rv-q"><div class="rv-g"><div class="rv-row"><span class="rv-l">Q2 2025</span><span class="rv-track"><span class="rv-bar rv-ink2 motif-grow" style="--w:66.55%"></span></span><span class="rv-v">$1,331K</span></div><div class="rv-row"><span class="rv-l">Q2 2026</span><span class="rv-track"><span class="rv-bar rv-ink motif-grow" style="--w:92.65%"></span></span><span class="rv-v">$1,853K</span></div></div><div class="rv-axis" aria-hidden="true"><span class="rv-axl"></span><span class="rv-axt"><span style="--x:0.00%">$0</span><span style="--x:50.00%">$1.0M</span><span style="--x:100.00%">$2.0M</span></span><span class="rv-axv"></span></div><p class="plate-cap">Revenue for the three months to Jun&nbsp;30, USD thousands as filed, drawn to scale. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, statements</a></p></div>
+      </div>
+      <div class="s6 plate reveal" style="--d:.06s">
+        <h3 class="mini-h">Annual revenue, 2023 to 2025</h3>
+        <div class="rv rv-y"><div class="rv-g"><div class="rv-row"><span class="rv-l">2023</span><span class="rv-track"><span class="rv-bar rv-ink2 motif-grow" style="--w:32.03%"></span></span><span class="rv-v">$1,922K</span></div><div class="rv-row"><span class="rv-l">2024</span><span class="rv-track"><span class="rv-bar rv-ink2 motif-grow" style="--w:69.25%"></span></span><span class="rv-v">$4,155K</span></div><div class="rv-row"><span class="rv-l">2025</span><span class="rv-track"><span class="rv-bar rv-ink motif-grow" style="--w:95.12%"></span></span><span class="rv-v">$5,707K</span></div></div><div class="rv-axis" aria-hidden="true"><span class="rv-axl"></span><span class="rv-axt"><span style="--x:0.00%">$0</span><span style="--x:50.00%">$3M</span><span style="--x:100.00%">$6M</span></span><span class="rv-axv"></span></div><p class="plate-cap">The company presents this as a compound annual growth rate of about 72%. 2024 and 2025 are audited and filed; 2023 is as presented in the company&rsquo;s investor presentation. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">8-K Mar&nbsp;31, Item 9.01(a)</a> <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a></p></div>
+      </div>
+
+      <div class="s7 plate reveal">
+        <h3 class="mini-h">Gross margin progression</h3>
+        <div class="rv rv-gm"><div class="rv-g"><div class="rv-row"><span class="rv-l">2023</span><span class="rv-track"><span class="rv-bar rv-amb motif-grow" style="--w:69%"></span></span><span class="rv-v">69%</span></div><div class="rv-row"><span class="rv-l">2024</span><span class="rv-track"><span class="rv-bar rv-amb motif-grow" style="--w:81%"></span></span><span class="rv-v">81%</span></div><div class="rv-row"><span class="rv-l">2025</span><span class="rv-track"><span class="rv-bar rv-amb motif-grow" style="--w:85%"></span></span><span class="rv-v">85%</span></div><div class="rv-row"><span class="rv-l">H1 2026</span><span class="rv-track"><span class="rv-bar rv-amb motif-grow" style="--w:85%"></span></span><span class="rv-v">85%</span></div><div class="rv-row"><span class="rv-l">Q2 2026</span><span class="rv-track"><span class="rv-bar rv-amb motif-grow" style="--w:84%"></span></span><span class="rv-v">~84%</span></div></div><div class="rv-axis" aria-hidden="true"><span class="rv-axl"></span><span class="rv-axt"><span style="--x:0.00%">0%</span><span style="--x:50.00%">50%</span><span style="--x:100.00%">100%</span></span><span class="rv-axv"></span></div><p class="plate-cap">2023 to 2025 as presented in the company&rsquo;s August 2026 investor presentation (2024 and 2025 match gross profit over revenue in the audited statements). H1 2026 is calculated here from the 10-Q: $2,772K gross profit on $3,268K revenue. Q2 2026 is &ldquo;approximately 84%&rdquo; as stated by the company. <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, statements</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></p></div>
+      </div>
+      <div class="s5 stack">
+        <div class="kpi reveal" style="--d:.06s">
+          <p class="kpi-v">$8.1M</p>
+          <p class="kpi-k">Annualized recurring revenue at Jun&nbsp;30, 2026, up 29% year over year. ARR is a measure the company defines; it is not GAAP and not a forecast. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a></p>
+        </div>
+        <div class="kpi reveal" style="--d:.1s">
+          <p class="kpi-v">$4.9M</p>
+          <p class="kpi-k">Contracted revenue not yet recognized at Jun&nbsp;30, 2026, $4.2M of it expected within a year. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 7</a></p>
+        </div>
+        <div class="kpi reveal" style="--d:.14s">
+          <p class="kpi-v">$6.0M</p>
+          <p class="kpi-k">Private placement announced Jul&nbsp;9, 2026, with new and existing institutional investors, management and board members (about $5.3M net). <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/43/cyabra-announces-pricing-of-6-0-million-private-placement-priced-at-a-premium-to-the-market-price-with-new-and-existing-institutional-investors-management-and-board-members" target="_blank" rel="noopener">Release, Jul&nbsp;9</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 9</a></p>
+        </div>
+      </div>
+
+      <div class="s12 statements reveal">
+        <h3 class="mini-h">Financial statements, as filed</h3>
+        <p class="tbl-note">Cyabra, Inc. is the former Trailblazer Holdings; its statements are those of Legacy Cyabra, the accounting acquirer. 2025 and 2024 are audited and come from the 8-K of Mar&nbsp;31, 2026; 2026 comes from the two 10-Qs. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">8-K Mar&nbsp;31, Item 9.01(a)</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026057819/ea0290479-10q_cyabra.htm" target="_blank" rel="noopener">10-Q, May&nbsp;15, 2026</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q, Aug&nbsp;13, 2026</a></p>
+      </div>
+      <div class="s12 reveal">
+        <h3 class="mini-h">Statements of operations, USD thousands as filed</h3>
+        <div class="table-scroll"><table class="fin stm cmp"><caption class="cap-sr">Statements of operations, USD thousands as filed</caption><thead><tr><th scope="col">&nbsp;</th><th scope="col" class="num">FY2025<small>year to Dec&nbsp;31, 2025, audited</small></th><th scope="col" class="num">FY2024<small>year to Dec&nbsp;31, 2024, audited</small></th><th scope="col" class="num">H1 2026<small>six months to Jun&nbsp;30, unaudited</small></th><th scope="col" class="num">H1 2025<small>six months to Jun&nbsp;30, unaudited</small></th></tr></thead><tbody><tr class=""><th scope="row">Revenue</th><td class="num" data-label="FY2025">5,707</td><td class="num" data-label="FY2024">4,155</td><td class="num" data-label="H1 2026">3,268</td><td class="num" data-label="H1 2025">2,591</td></tr><tr class=""><th scope="row">Cost of revenues</th><td class="num" data-label="FY2025">866</td><td class="num" data-label="FY2024">782</td><td class="num" data-label="H1 2026">496</td><td class="num" data-label="H1 2025">409</td></tr><tr class="tot"><th scope="row">Gross profit</th><td class="num" data-label="FY2025">4,841</td><td class="num" data-label="FY2024">3,373</td><td class="num" data-label="H1 2026">2,772</td><td class="num" data-label="H1 2025">2,182</td></tr><tr class=""><th scope="row">Research and development</th><td class="num" data-label="FY2025">6,894</td><td class="num" data-label="FY2024">4,653</td><td class="num" data-label="H1 2026">7,568</td><td class="num" data-label="H1 2025">3,691</td></tr><tr class=""><th scope="row">Sales and marketing</th><td class="num" data-label="FY2025">5,696</td><td class="num" data-label="FY2024">3,316</td><td class="num" data-label="H1 2026">2,559</td><td class="num" data-label="H1 2025">3,192</td></tr><tr class=""><th scope="row">General and administrative</th><td class="num" data-label="FY2025">4,221</td><td class="num" data-label="FY2024">4,602</td><td class="num" data-label="H1 2026">7,589</td><td class="num" data-label="H1 2025">2,756</td></tr><tr class="tot"><th scope="row">Operating loss</th><td class="num" data-label="FY2025">(11,970)</td><td class="num" data-label="FY2024">(9,198)</td><td class="num" data-label="H1 2026">(14,944)</td><td class="num" data-label="H1 2025">(7,457)</td></tr><tr class=""><th scope="row">Financing income (expenses), net</th><td class="num" data-label="FY2025">(828)</td><td class="num" data-label="FY2024">(6,398)</td><td class="num" data-label="H1 2026">799</td><td class="num" data-label="H1 2025">1,716</td></tr><tr class=""><th scope="row">Income taxes</th><td class="num" data-label="FY2025">(21)</td><td class="num" data-label="FY2024">(14)</td><td class="num" data-label="H1 2026">(64)</td><td class="num" data-label="H1 2025">(19)</td></tr><tr class="tot"><th scope="row">Net loss</th><td class="num" data-label="FY2025">(12,819)</td><td class="num" data-label="FY2024">(15,610)</td><td class="num" data-label="H1 2026">(14,209)</td><td class="num" data-label="H1 2025">(5,760)</td></tr></tbody></table></div>
+        <p class="tbl-note">Basic net loss per share was $1.68 for the first half of 2026 on 8,458,222 weighted-average shares, and $2.53 for the first half of 2025 on 2,396,328. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 5</a></p>
+      </div>
+      <div class="s12 reveal">
+        <h3 class="mini-h">By quarter, USD thousands as filed</h3>
+        <div class="table-scroll"><table class="fin stm cmp"><caption class="cap-sr">Quarterly statements of operations, USD thousands as filed (Q1 from the 10-Q filed May&nbsp;15, Q2 from the 10-Q filed Aug&nbsp;13)</caption><thead><tr><th scope="col">&nbsp;</th><th scope="col" class="num">Q1 2026<small>three months to Mar&nbsp;31</small></th><th scope="col" class="num">Q1 2025<small>three months to Mar&nbsp;31</small></th><th scope="col" class="num">Q2 2026<small>three months to Jun&nbsp;30</small></th><th scope="col" class="num">Q2 2025<small>three months to Jun&nbsp;30</small></th></tr></thead><tbody><tr class=""><th scope="row">Revenue</th><td class="num" data-label="Q1 2026">1,415</td><td class="num" data-label="Q1 2025">1,260</td><td class="num" data-label="Q2 2026">1,853</td><td class="num" data-label="Q2 2025">1,331</td></tr><tr class=""><th scope="row">Cost of revenues</th><td class="num" data-label="Q1 2026">192</td><td class="num" data-label="Q1 2025">196</td><td class="num" data-label="Q2 2026">304</td><td class="num" data-label="Q2 2025">213</td></tr><tr class="tot"><th scope="row">Gross profit</th><td class="num" data-label="Q1 2026">1,223</td><td class="num" data-label="Q1 2025">1,064</td><td class="num" data-label="Q2 2026">1,549</td><td class="num" data-label="Q2 2025">1,118</td></tr><tr class=""><th scope="row">Research and development</th><td class="num" data-label="Q1 2026">5,508</td><td class="num" data-label="Q1 2025">1,851</td><td class="num" data-label="Q2 2026">2,060</td><td class="num" data-label="Q2 2025">1,840</td></tr><tr class=""><th scope="row">Sales and marketing</th><td class="num" data-label="Q1 2026">1,255</td><td class="num" data-label="Q1 2025">1,736</td><td class="num" data-label="Q2 2026">1,304</td><td class="num" data-label="Q2 2025">1,456</td></tr><tr class=""><th scope="row">General and administrative</th><td class="num" data-label="Q1 2026">6,284</td><td class="num" data-label="Q1 2025">1,515</td><td class="num" data-label="Q2 2026">1,305</td><td class="num" data-label="Q2 2025">1,241</td></tr><tr class="tot"><th scope="row">Operating loss</th><td class="num" data-label="Q1 2026">(11,824)</td><td class="num" data-label="Q1 2025">(4,038)</td><td class="num" data-label="Q2 2026">(3,120)</td><td class="num" data-label="Q2 2025">(3,419)</td></tr><tr class=""><th scope="row">Financing income (expenses), net</th><td class="num" data-label="Q1 2026">1,054</td><td class="num" data-label="Q1 2025">724</td><td class="num" data-label="Q2 2026">(255)</td><td class="num" data-label="Q2 2025">992</td></tr><tr class=""><th scope="row">Income taxes</th><td class="num" data-label="Q1 2026">0</td><td class="num" data-label="Q1 2025">0</td><td class="num" data-label="Q2 2026">(64)</td><td class="num" data-label="Q2 2025">(19)</td></tr><tr class="tot"><th scope="row">Net loss</th><td class="num" data-label="Q1 2026">(10,770)</td><td class="num" data-label="Q1 2025">(3,314)</td><td class="num" data-label="Q2 2026">(3,439)</td><td class="num" data-label="Q2 2025">(2,446)</td></tr><tr class=""><th scope="row">Net loss per share, basic ($)</th><td class="num" data-label="Q1 2026">(3.10)</td><td class="num" data-label="Q1 2025">(1.47)</td><td class="num" data-label="Q2 2026">(0.26)</td><td class="num" data-label="Q2 2025">(1.07)</td></tr></tbody></table></div>
+        <p class="tbl-note">Weighted-average shares, basic: 3,471,031 for Q1 2026 and 2,356,837 for Q1 2025; 13,390,609 for Q2 2026 and 2,435,385 for Q2 2025. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026057819/ea0290479-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Mar&nbsp;31, Note 5</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 5</a></p>
+      </div>
+      <div class="s6 reveal">
+        <h3 class="mini-h">Balance sheet, selected lines, USD thousands as filed</h3>
+        <div class="table-scroll"><table class="fin bal stm cmp"><caption class="cap-sr">Balance sheet, selected lines, USD thousands as filed</caption><thead><tr><th scope="col">&nbsp;</th><th scope="col" class="num">Jun&nbsp;30, 2026<small>unaudited</small></th><th scope="col" class="num">Dec&nbsp;31, 2025<small>audited</small></th></tr></thead><tbody><tr class=""><th scope="row">Cash and cash equivalents</th><td class="num" data-label="Jun&nbsp;30, 2026">794</td><td class="num" data-label="Dec&nbsp;31, 2025">294</td></tr><tr class=""><th scope="row">Accounts receivable</th><td class="num" data-label="Jun&nbsp;30, 2026">568</td><td class="num" data-label="Dec&nbsp;31, 2025">269</td></tr><tr class="tot"><th scope="row">Total current assets</th><td class="num" data-label="Jun&nbsp;30, 2026">1,979</td><td class="num" data-label="Dec&nbsp;31, 2025">737</td></tr><tr class="tot"><th scope="row">Total assets</th><td class="num" data-label="Jun&nbsp;30, 2026">2,632</td><td class="num" data-label="Dec&nbsp;31, 2025">1,458</td></tr><tr class=""><th scope="row">Trade payables</th><td class="num" data-label="Jun&nbsp;30, 2026">2,015</td><td class="num" data-label="Dec&nbsp;31, 2025">1,775</td></tr><tr class=""><th scope="row">Short-term loans</th><td class="num" data-label="Jun&nbsp;30, 2026">2,003</td><td class="num" data-label="Dec&nbsp;31, 2025">5,768</td></tr><tr class=""><th scope="row">Convertible notes</th><td class="num" data-label="Jun&nbsp;30, 2026">0</td><td class="num" data-label="Dec&nbsp;31, 2025">12,869</td></tr><tr class=""><th scope="row">Deferred revenues, current</th><td class="num" data-label="Jun&nbsp;30, 2026">3,452</td><td class="num" data-label="Dec&nbsp;31, 2025">2,816</td></tr><tr class=""><th scope="row">Employees and related</th><td class="num" data-label="Jun&nbsp;30, 2026">2,937</td><td class="num" data-label="Dec&nbsp;31, 2025">1,298</td></tr><tr class="tot"><th scope="row">Total current liabilities</th><td class="num" data-label="Jun&nbsp;30, 2026">13,850</td><td class="num" data-label="Dec&nbsp;31, 2025">25,476</td></tr><tr class=""><th scope="row">Deferred revenues, long-term</th><td class="num" data-label="Jun&nbsp;30, 2026">683</td><td class="num" data-label="Dec&nbsp;31, 2025">115</td></tr><tr class="tot"><th scope="row">Total liabilities</th><td class="num" data-label="Jun&nbsp;30, 2026">14,628</td><td class="num" data-label="Dec&nbsp;31, 2025">26,229</td></tr><tr class=""><th scope="row">Redeemable convertible preferred stock</th><td class="num" data-label="Jun&nbsp;30, 2026">0</td><td class="num" data-label="Dec&nbsp;31, 2025">15,268</td></tr><tr class=""><th scope="row">Accumulated deficit</th><td class="num" data-label="Jun&nbsp;30, 2026">(61,582)</td><td class="num" data-label="Dec&nbsp;31, 2025">(47,373)</td></tr><tr class="tot"><th scope="row">Capital deficiency</th><td class="num" data-label="Jun&nbsp;30, 2026">(11,996)</td><td class="num" data-label="Dec&nbsp;31, 2025">(40,039)</td></tr></tbody></table></div>
+        <p class="tbl-note">Remaining performance obligations, contracted revenue not yet recognized, were $4.9M at Jun&nbsp;30, 2026: $4.2M expected within a year and $0.7M beyond. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 7</a></p>
+      </div>
+      <div class="s6 stack">
+        <div class="reveal">
+          <h3 class="mini-h">Cash flow, six months, USD thousands as filed</h3>
+          <div class="table-scroll"><table class="fin cf stm cmp"><caption class="cap-sr">Cash flow, USD thousands as filed</caption><thead><tr><th scope="col">&nbsp;</th><th scope="col" class="num">H1 2026<small>six months to Jun&nbsp;30, unaudited</small></th><th scope="col" class="num">H1 2025<small>six months to Jun&nbsp;30, unaudited</small></th></tr></thead><tbody><tr class=""><th scope="row">Net cash used in operating activities</th><td class="num" data-label="H1 2026">(4,995)</td><td class="num" data-label="H1 2025">(3,833)</td></tr><tr class=""><th scope="row">Net cash used in investing activities</th><td class="num" data-label="H1 2026">(28)</td><td class="num" data-label="H1 2025">(29)</td></tr><tr class=""><th scope="row">Net cash provided by financing activities</th><td class="num" data-label="H1 2026">5,564</td><td class="num" data-label="H1 2025">3,131</td></tr><tr class="tot"><th scope="row">Net change in cash</th><td class="num" data-label="H1 2026">541</td><td class="num" data-label="H1 2025">(731)</td></tr></tbody></table></div>
+          <p class="tbl-note">The cash-flow statement carries the March PIPE as one $8.0M line; the 8-K of Mar&nbsp;31 describes it as $5.5M in cash plus the extinguishment of the 2025 bridge notes ($2.5M principal) and their accrued interest. In the same six months loans received were $2.7M, loans repaid $6.4M, and cash received from the merger $1.3M. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, cash flow</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">8-K Mar&nbsp;31, Introductory Note</a></p>
+        </div>
+      </div>
+      <div class="s7 reveal">
+        <h3 class="mini-h">Adjusted EBITDA, as the company defines it, USD thousands</h3>
+        <div class="table-scroll"><table class="fin eb stm cmp"><caption class="cap-sr">Company-defined EBITDA bridge, USD thousands as filed</caption><thead><tr><th scope="col">&nbsp;</th><th scope="col" class="num">H1 2026<small>six months</small></th><th scope="col" class="num">H1 2025<small>six months</small></th><th scope="col" class="num">Q2 2026<small>three months</small></th><th scope="col" class="num">Q2 2025<small>three months</small></th></tr></thead><tbody><tr class=""><th scope="row">Net loss</th><td class="num" data-label="H1 2026">(14,209)</td><td class="num" data-label="H1 2025">(5,760)</td><td class="num" data-label="Q2 2026">(3,439)</td><td class="num" data-label="Q2 2025">(2,446)</td></tr><tr class=""><th scope="row">Depreciation and amortization</th><td class="num" data-label="H1 2026">29</td><td class="num" data-label="H1 2025">29</td><td class="num" data-label="Q2 2026">15</td><td class="num" data-label="Q2 2025">15</td></tr><tr class=""><th scope="row">Income taxes</th><td class="num" data-label="H1 2026">64</td><td class="num" data-label="H1 2025">19</td><td class="num" data-label="Q2 2026">64</td><td class="num" data-label="Q2 2025">19</td></tr><tr class=""><th scope="row">Finance income, net</th><td class="num" data-label="H1 2026">(799)</td><td class="num" data-label="H1 2025">(1,716)</td><td class="num" data-label="Q2 2026">255</td><td class="num" data-label="Q2 2025">(992)</td></tr><tr class="tot"><th scope="row">EBITDA</th><td class="num" data-label="H1 2026">(14,915)</td><td class="num" data-label="H1 2025">(7,428)</td><td class="num" data-label="Q2 2026">(3,105)</td><td class="num" data-label="Q2 2025">(3,404)</td></tr><tr class=""><th scope="row">Share-based compensation</th><td class="num" data-label="H1 2026">5,440</td><td class="num" data-label="H1 2025">2,255</td><td class="num" data-label="Q2 2026">223</td><td class="num" data-label="Q2 2025">866</td></tr><tr class=""><th scope="row">Non-recurring business-combination expenses</th><td class="num" data-label="H1 2026">3,438</td><td class="num" data-label="H1 2025">0</td><td class="num" data-label="Q2 2026">0</td><td class="num" data-label="Q2 2025">0</td></tr><tr class="tot"><th scope="row">Adjusted EBITDA</th><td class="num" data-label="H1 2026">(6,037)</td><td class="num" data-label="H1 2025">(5,173)</td><td class="num" data-label="Q2 2026">(2,882)</td><td class="num" data-label="Q2 2025">(2,538)</td></tr></tbody></table></div>
+        <p class="tbl-note">EBITDA and adjusted EBITDA are not GAAP measures. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a></p>
+      </div>
+      <div class="s5 inside reveal" style="--d:.08s">
+        <h3 class="mini-h">What is inside the first-half number</h3>
+        <p>The first-half 2026 net loss of $14.2M includes $5.4M of share-based compensation and $3.4M of expenses the company calls non-recurring and ties to the business combination. Adjusted EBITDA of $6.0M (a loss) adds both back.</p>
+        <p>Cash used in operating activities over the same six months was $5.0M. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, cash flow</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 INSTITUTIONAL VALIDATION (dark band, the signature: the network field returns behind the proof). Gartner with its required attribution, the public-sector record, enterprise agreements, and the Trusted-by logos as cyabra.com shows them. ============ -->
+<section id="validation" class="sec-dark mag-sec val" aria-labelledby="val-h">
+  <div class="val-net" aria-hidden="true"><svg class="net" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMin slice" focusable="false"><line class="n-e" x1="396" y1="255" x2="442" y2="212"/><line class="n-e" x1="396" y1="255" x2="402" y2="368"/><line class="n-e" x1="775" y1="133" x2="804" y2="104"/><line class="n-e" x1="775" y1="133" x2="655" y2="118"/><line class="n-e" x1="642" y1="590" x2="689" y2="639"/><line class="n-e" x1="642" y1="590" x2="761" y2="601"/><line class="n-e" x1="87" y1="812" x2="46" y2="740"/><line class="n-e" x1="87" y1="812" x2="113" y2="721"/><line class="n-e" x1="63" y1="696" x2="25" y2="674"/><line class="n-e" x1="63" y1="696" x2="46" y2="740"/><line class="n-e" x1="101" y1="162" x2="120" y2="179"/><line class="n-e" x1="101" y1="162" x2="92" y2="125"/><line class="n-e" x1="512" y1="1310" x2="523" y2="1380"/><line class="n-e" x1="512" y1="1310" x2="474" y2="1379"/><line class="n-e" x1="164" y1="368" x2="170" y2="406"/><line class="n-e" x1="164" y1="368" x2="224" y2="382"/><line class="n-e" x1="748" y1="1498" x2="744" y2="1424"/><line class="n-e" x1="748" y1="1498" x2="771" y2="1569"/><line class="n-e" x1="689" y1="639" x2="761" y2="601"/><line class="n-e" x1="1152" y1="93" x2="1157" y2="204"/><line class="n-e" x1="1152" y1="93" x2="1131" y2="255"/><line class="n-e" x1="1016" y1="472" x2="1036" y2="509"/><line class="n-e" x1="1016" y1="472" x2="973" y2="464"/><line class="n-e" x1="187" y1="204" x2="215" y2="203"/><line class="n-e" x1="187" y1="204" x2="167" y2="256"/><line class="n-e" x1="378" y1="1293" x2="406" y2="1269"/><line class="n-e" x1="378" y1="1293" x2="436" y2="1399"/><line class="n-e" x1="230" y1="927" x2="299" y2="935"/><line class="n-e" x1="230" y1="927" x2="303" y2="916"/><line class="n-e" x1="761" y1="601" x2="809" y2="687"/><line class="n-e" x1="655" y1="118" x2="650" y2="62"/><line class="n-e" x1="89" y1="341" x2="164" y2="368"/><line class="n-e" x1="89" y1="341" x2="170" y2="406"/><line class="n-e" x1="809" y1="687" x2="890" y2="766"/><line class="n-e" x1="384" y1="933" x2="448" y2="903"/><line class="n-e" x1="384" y1="933" x2="426" y2="876"/><line class="n-e" x1="546" y1="488" x2="417" y2="433"/><line class="n-e" x1="546" y1="488" x2="642" y2="590"/><line class="n-e" x1="941" y1="1110" x2="969" y2="1174"/><line class="n-e" x1="941" y1="1110" x2="1021" y2="1106"/><line class="n-e" x1="303" y1="916" x2="299" y2="935"/><line class="n-e" x1="629" y1="1385" x2="657" y2="1398"/><line class="n-e" x1="629" y1="1385" x2="631" y2="1476"/><line class="n-e" x1="866" y1="469" x2="973" y2="464"/><line class="n-e" x1="866" y1="469" x2="1016" y2="472"/><line class="n-e" x1="1157" y1="204" x2="1131" y2="255"/><line class="n-e" x1="505" y1="1201" x2="512" y2="1310"/><line class="n-e" x1="505" y1="1201" x2="406" y2="1269"/><line class="n-e" x1="196" y1="783" x2="291" y2="777"/><line class="n-e" x1="196" y1="783" x2="283" y2="828"/><line class="n-e" x1="65" y1="1062" x2="118" y2="1051"/><line class="n-e" x1="65" y1="1062" x2="90" y2="1114"/><line class="n-e" x1="907" y1="914" x2="827" y2="947"/><line class="n-e" x1="907" y1="914" x2="890" y2="766"/><line class="n-e" x1="1036" y1="509" x2="973" y2="464"/><line class="n-e" x1="827" y1="947" x2="890" y2="766"/><line class="n-e" x1="693" y1="732" x2="689" y2="639"/><line class="n-e" x1="693" y1="732" x2="809" y2="687"/><line class="n-e" x1="994" y1="1494" x2="961" y2="1556"/><line class="n-e" x1="994" y1="1494" x2="1005" y2="1569"/><line class="n-e" x1="570" y1="1056" x2="618" y2="983"/><line class="n-e" x1="570" y1="1056" x2="468" y2="1063"/><line class="n-e" x1="90" y1="1114" x2="118" y2="1051"/><line class="n-e" x1="771" y1="1569" x2="633" y2="1546"/><line class="n-e" x1="468" y1="1063" x2="505" y2="1201"/><line class="n-e" x1="46" y1="740" x2="25" y2="674"/><line class="n-e" x1="215" y1="203" x2="167" y2="256"/><line class="n-e" x1="88" y1="1218" x2="90" y2="1114"/><line class="n-e" x1="88" y1="1218" x2="214" y2="1224"/><line class="n-e" x1="170" y1="406" x2="224" y2="382"/><line class="n-e" x1="474" y1="1379" x2="436" y2="1399"/><line class="n-e" x1="474" y1="1379" x2="523" y2="1380"/><line class="n-e" x1="113" y1="721" x2="63" y2="696"/><line class="n-e" x1="113" y1="721" x2="46" y2="740"/><line class="n-e" x1="657" y1="1398" x2="631" y2="1476"/><line class="n-e" x1="970" y1="1368" x2="1009" y2="1277"/><line class="n-e" x1="970" y1="1368" x2="1034" y2="1265"/><line class="n-e" x1="343" y1="668" x2="323" y2="592"/><line class="n-e" x1="343" y1="668" x2="313" y2="562"/><line class="n-e" x1="436" y1="1399" x2="523" y2="1380"/><line class="n-e" x1="1131" y1="255" x2="981" y2="272"/><line class="n-e" x1="224" y1="382" x2="248" y2="339"/><line class="n-e" x1="224" y1="382" x2="276" y2="374"/><line class="n-e" x1="291" y1="777" x2="283" y2="828"/><line class="n-e" x1="703" y1="430" x2="866" y2="469"/><line class="n-e" x1="703" y1="430" x2="546" y2="488"/><line class="n-e" x1="448" y1="903" x2="426" y2="876"/><line class="n-e" x1="1126" y1="1097" x2="1157" y2="1045"/><line class="n-e" x1="1126" y1="1097" x2="1146" y2="1033"/><line class="n-e" x1="618" y1="983" x2="468" y2="1063"/><line class="n-e" x1="804" y1="104" x2="655" y2="118"/><line class="n-e" x1="1063" y1="1237" x2="1075" y2="1240"/><line class="n-e" x1="1063" y1="1237" x2="1034" y2="1265"/><line class="n-e" x1="1034" y1="1265" x2="1009" y2="1277"/><line class="n-e" x1="1034" y1="1265" x2="1070" y2="1278"/><line class="n-e" x1="475" y1="642" x2="343" y2="668"/><line class="n-e" x1="475" y1="642" x2="561" y2="775"/><line class="n-e" x1="140" y1="1009" x2="118" y2="1051"/><line class="n-e" x1="140" y1="1009" x2="65" y2="1062"/><line class="n-e" x1="92" y1="125" x2="120" y2="179"/><line class="n-e" x1="262" y1="273" x2="248" y2="339"/><line class="n-e" x1="262" y1="273" x2="215" y2="203"/><line class="n-e" x1="414" y1="102" x2="432" y2="65"/><line class="n-e" x1="414" y1="102" x2="442" y2="212"/><line class="n-e" x1="20" y1="256" x2="89" y2="341"/><line class="n-e" x1="20" y1="256" x2="101" y2="162"/><line class="n-e" x1="138" y1="587" x2="63" y2="696"/><line class="n-e" x1="138" y1="587" x2="113" y2="721"/><line class="n-e" x1="50" y1="1384" x2="47" y2="1504"/><line class="n-e" x1="50" y1="1384" x2="190" y2="1309"/><line class="n-e" x1="732" y1="252" x2="633" y2="249"/><line class="n-e" x1="732" y1="252" x2="775" y2="133"/><line class="n-e" x1="313" y1="562" x2="323" y2="592"/><line class="n-e" x1="313" y1="562" x2="312" y2="477"/><line class="n-e" x1="1005" y1="1569" x2="961" y2="1556"/><line class="n-e" x1="561" y1="775" x2="693" y2="732"/><line class="n-e" x1="417" y1="433" x2="402" y2="368"/><line class="n-e" x1="417" y1="433" x2="312" y2="477"/><line class="n-e" x1="981" y1="272" x2="978" y2="349"/><line class="n-e" x1="981" y1="272" x2="861" y2="285"/><line class="n-e" x1="47" y1="1504" x2="190" y2="1309"/><line class="n-e" x1="633" y1="249" x2="655" y2="118"/><line class="n-e" x1="650" y1="62" x2="775" y2="133"/><line class="n-e" x1="633" y1="1546" x2="631" y2="1476"/><line class="n-e" x1="633" y1="1546" x2="748" y2="1498"/><line class="n-e" x1="1021" y1="1106" x2="969" y2="1174"/><line class="n-e" x1="214" y1="1224" x2="227" y2="1251"/><line class="n-e" x1="214" y1="1224" x2="190" y2="1309"/><line class="n-e" x1="638" y1="1235" x2="505" y2="1201"/><line class="n-e" x1="638" y1="1235" x2="777" y2="1267"/><line class="n-e" x1="1009" y1="1277" x2="1070" y2="1278"/><line class="n-e" x1="283" y1="828" x2="303" y2="916"/><line class="n-e" x1="432" y1="65" x2="442" y2="212"/><line class="n-e" x1="52" y1="456" x2="89" y2="341"/><line class="n-e" x1="52" y1="456" x2="170" y2="406"/><line class="n-e" x1="321" y1="1100" x2="468" y2="1063"/><line class="n-e" x1="321" y1="1100" x2="214" y2="1224"/><line class="n-e" x1="1130" y1="718" x2="1147" y2="638"/><line class="n-e" x1="1130" y1="718" x2="1128" y2="589"/><line class="n-e" x1="1107" y1="1561" x2="1005" y2="1569"/><line class="n-e" x1="1107" y1="1561" x2="994" y2="1494"/><line class="n-e" x1="1128" y1="589" x2="1147" y2="638"/><line class="n-e" x1="1128" y1="589" x2="1036" y2="509"/><line class="n-e" x1="276" y1="374" x2="248" y2="339"/><line class="n-e" x1="744" y1="1424" x2="657" y2="1398"/><line class="n-e" x1="995" y1="768" x2="890" y2="766"/><line class="n-e" x1="995" y1="768" x2="1130" y2="718"/><line class="n-e" x1="777" y1="1267" x2="744" y2="1424"/><line class="n-e" x1="1075" y1="1240" x2="1070" y2="1278"/><line class="n-e" x1="227" y1="1251" x2="190" y2="1309"/><line class="n-e" x1="406" y1="1269" x2="512" y2="1310"/><line class="n-e" x1="486" y1="1497" x2="436" y2="1399"/><line class="n-e" x1="486" y1="1497" x2="474" y2="1379"/><line class="n-e" x1="861" y1="285" x2="732" y2="252"/><line class="n-e" x1="1157" y1="1045" x2="1146" y2="1033"/><line class="n-e" x1="172" y1="42" x2="92" y2="125"/><line class="n-e" x1="172" y1="42" x2="101" y2="162"/><line class="n-e" x1="978" y1="349" x2="973" y2="464"/><line class="n-e" x1="312" y1="477" x2="276" y2="374"/><line class="n-c" x1="1095" y1="345" x2="1092" y2="389"/><line class="n-c" x1="1092" y1="389" x2="1177" y2="413"/><line class="n-c" x1="1092" y1="389" x2="992" y2="299"/><line class="n-c" x1="1095" y1="345" x2="1177" y2="413"/><line class="n-c" x1="1095" y1="345" x2="1058" y2="382"/><line class="n-c" x1="1058" y1="382" x2="1027" y2="344"/><line class="n-c" x1="1058" y1="382" x2="1084" y2="344"/><line class="n-c" x1="1058" y1="382" x2="1194" y2="347"/><line class="n-c" x1="1058" y1="382" x2="1124" y2="387"/><line class="n-c" x1="1058" y1="382" x2="1084" y2="292"/><line class="n-c" x1="1095" y1="345" x2="992" y2="299"/><line class="n-c" x1="992" y1="299" x2="1027" y2="344"/><line class="n-c" x1="992" y1="299" x2="1194" y2="347"/><line class="n-c" x1="992" y1="299" x2="1064" y2="390"/><line class="n-c" x1="1095" y1="345" x2="987" y2="390"/><line class="n-c" x1="987" y1="390" x2="1124" y2="387"/><line class="n-c" x1="1095" y1="345" x2="1027" y2="344"/><line class="n-c" x1="1027" y1="344" x2="1084" y2="344"/><line class="n-c" x1="1027" y1="344" x2="1124" y2="387"/><line class="n-c" x1="1027" y1="344" x2="1004" y2="320"/><line class="n-c" x1="1095" y1="345" x2="1084" y2="344"/><line class="n-c" x1="1084" y1="344" x2="1084" y2="292"/><line class="n-c" x1="1095" y1="345" x2="1062" y2="355"/><line class="n-c" x1="1062" y1="355" x2="1124" y2="387"/><line class="n-c" x1="1062" y1="355" x2="1064" y2="390"/><line class="n-c" x1="1095" y1="345" x2="1194" y2="347"/><line class="n-c" x1="1194" y1="347" x2="1084" y2="292"/><line class="n-c" x1="1095" y1="345" x2="1124" y2="387"/><line class="n-c" x1="1124" y1="387" x2="1004" y2="320"/><line class="n-c" x1="1095" y1="345" x2="1084" y2="292"/><line class="n-c" x1="1095" y1="345" x2="1064" y2="390"/><line class="n-c" x1="1095" y1="345" x2="1004" y2="320"/><circle class="n-n" cx="396" cy="255" r="2.4"/><circle class="n-n" cx="775" cy="133" r="2.4"/><circle class="n-n" cx="642" cy="590" r="2.4"/><circle class="n-n" cx="87" cy="812" r="2.4"/><circle class="n-n" cx="63" cy="696" r="2.4"/><circle class="n-n" cx="101" cy="162" r="2.4"/><circle class="n-n" cx="512" cy="1310" r="2.4"/><circle class="n-n" cx="164" cy="368" r="2.4"/><circle class="n-n" cx="748" cy="1498" r="2.4"/><circle class="n-n" cx="689" cy="639" r="2.4"/><circle class="n-n" cx="1152" cy="93" r="2.4"/><circle class="n-n" cx="1016" cy="472" r="2.4"/><circle class="n-n" cx="187" cy="204" r="2.4"/><circle class="n-n" cx="378" cy="1293" r="2.4"/><circle class="n-n" cx="230" cy="927" r="2.4"/><circle class="n-n" cx="761" cy="601" r="2.4"/><circle class="n-n" cx="655" cy="118" r="2.4"/><circle class="n-n" cx="89" cy="341" r="2.4"/><circle class="n-n" cx="809" cy="687" r="2.4"/><circle class="n-n" cx="384" cy="933" r="2.4"/><circle class="n-n" cx="546" cy="488" r="2.4"/><circle class="n-n" cx="941" cy="1110" r="2.4"/><circle class="n-n" cx="303" cy="916" r="2.4"/><circle class="n-n" cx="629" cy="1385" r="2.4"/><circle class="n-n" cx="866" cy="469" r="2.4"/><circle class="n-n" cx="1157" cy="204" r="2.4"/><circle class="n-n" cx="505" cy="1201" r="2.4"/><circle class="n-n" cx="196" cy="783" r="2.4"/><circle class="n-n" cx="65" cy="1062" r="2.4"/><circle class="n-n" cx="907" cy="914" r="2.4"/><circle class="n-n" cx="1036" cy="509" r="2.4"/><circle class="n-n" cx="827" cy="947" r="2.4"/><circle class="n-n" cx="693" cy="732" r="2.4"/><circle class="n-n" cx="994" cy="1494" r="2.4"/><circle class="n-n" cx="570" cy="1056" r="2.4"/><circle class="n-n" cx="90" cy="1114" r="2.4"/><circle class="n-n" cx="771" cy="1569" r="2.4"/><circle class="n-n" cx="973" cy="464" r="2.4"/><circle class="n-n" cx="468" cy="1063" r="2.4"/><circle class="n-n" cx="46" cy="740" r="2.4"/><circle class="n-n" cx="215" cy="203" r="2.4"/><circle class="n-n" cx="88" cy="1218" r="2.4"/><circle class="n-n" cx="170" cy="406" r="2.4"/><circle class="n-n" cx="474" cy="1379" r="2.4"/><circle class="n-n" cx="113" cy="721" r="2.4"/><circle class="n-n" cx="657" cy="1398" r="2.4"/><circle class="n-n" cx="970" cy="1368" r="2.4"/><circle class="n-n" cx="343" cy="668" r="2.4"/><circle class="n-n" cx="436" cy="1399" r="2.4"/><circle class="n-n" cx="1131" cy="255" r="2.4"/><circle class="n-n" cx="224" cy="382" r="2.4"/><circle class="n-n" cx="291" cy="777" r="2.4"/><circle class="n-n" cx="703" cy="430" r="2.4"/><circle class="n-n" cx="25" cy="674" r="2.4"/><circle class="n-n" cx="448" cy="903" r="2.4"/><circle class="n-n" cx="1126" cy="1097" r="2.4"/><circle class="n-n" cx="618" cy="983" r="2.4"/><circle class="n-n" cx="804" cy="104" r="2.4"/><circle class="n-n" cx="1063" cy="1237" r="2.4"/><circle class="n-n" cx="1034" cy="1265" r="2.4"/><circle class="n-n" cx="475" cy="642" r="2.4"/><circle class="n-n" cx="140" cy="1009" r="2.4"/><circle class="n-n" cx="92" cy="125" r="2.4"/><circle class="n-n" cx="262" cy="273" r="2.4"/><circle class="n-n" cx="414" cy="102" r="2.4"/><circle class="n-n" cx="20" cy="256" r="2.4"/><circle class="n-n" cx="138" cy="587" r="2.4"/><circle class="n-n" cx="50" cy="1384" r="2.4"/><circle class="n-n" cx="732" cy="252" r="2.4"/><circle class="n-n" cx="313" cy="562" r="2.4"/><circle class="n-n" cx="442" cy="212" r="2.4"/><circle class="n-n" cx="1005" cy="1569" r="2.4"/><circle class="n-n" cx="561" cy="775" r="2.4"/><circle class="n-n" cx="120" cy="179" r="2.4"/><circle class="n-n" cx="417" cy="433" r="2.4"/><circle class="n-n" cx="981" cy="272" r="2.4"/><circle class="n-n" cx="47" cy="1504" r="2.4"/><circle class="n-n" cx="633" cy="249" r="2.4"/><circle class="n-n" cx="650" cy="62" r="2.4"/><circle class="n-n" cx="633" cy="1546" r="2.4"/><circle class="n-n" cx="1021" cy="1106" r="2.4"/><circle class="n-n" cx="323" cy="592" r="2.4"/><circle class="n-n" cx="214" cy="1224" r="2.4"/><circle class="n-n" cx="638" cy="1235" r="2.4"/><circle class="n-n" cx="402" cy="368" r="2.4"/><circle class="n-n" cx="961" cy="1556" r="2.4"/><circle class="n-n" cx="1009" cy="1277" r="2.4"/><circle class="n-n" cx="969" cy="1174" r="2.4"/><circle class="n-n" cx="283" cy="828" r="2.4"/><circle class="n-n" cx="432" cy="65" r="2.4"/><circle class="n-n" cx="52" cy="456" r="2.4"/><circle class="n-n" cx="321" cy="1100" r="2.4"/><circle class="n-n" cx="1130" cy="718" r="2.4"/><circle class="n-n" cx="1107" cy="1561" r="2.4"/><circle class="n-n" cx="1128" cy="589" r="2.4"/><circle class="n-n" cx="276" cy="374" r="2.4"/><circle class="n-n" cx="248" cy="339" r="2.4"/><circle class="n-n" cx="744" cy="1424" r="2.4"/><circle class="n-n" cx="995" cy="768" r="2.4"/><circle class="n-n" cx="777" cy="1267" r="2.4"/><circle class="n-n" cx="118" cy="1051" r="2.4"/><circle class="n-n" cx="1075" cy="1240" r="2.4"/><circle class="n-n" cx="890" cy="766" r="2.4"/><circle class="n-n" cx="227" cy="1251" r="2.4"/><circle class="n-n" cx="406" cy="1269" r="2.4"/><circle class="n-n" cx="1147" cy="638" r="2.4"/><circle class="n-n" cx="486" cy="1497" r="2.4"/><circle class="n-n" cx="861" cy="285" r="2.4"/><circle class="n-n" cx="167" cy="256" r="2.4"/><circle class="n-n" cx="1070" cy="1278" r="2.4"/><circle class="n-n" cx="190" cy="1309" r="2.4"/><circle class="n-n" cx="1157" cy="1045" r="2.4"/><circle class="n-n" cx="426" cy="876" r="2.4"/><circle class="n-n" cx="172" cy="42" r="2.4"/><circle class="n-n" cx="1146" cy="1033" r="2.4"/><circle class="n-n" cx="631" cy="1476" r="2.4"/><circle class="n-n" cx="523" cy="1380" r="2.4"/><circle class="n-n" cx="978" cy="349" r="2.4"/><circle class="n-n" cx="312" cy="477" r="2.4"/><circle class="n-n" cx="299" cy="935" r="2.4"/><circle class="n-f" cx="1092" cy="389" r="3.6"/><circle class="n-f" cx="1177" cy="413" r="3.6"/><circle class="n-f" cx="1058" cy="382" r="3.6"/><circle class="n-f" cx="992" cy="299" r="3.6"/><circle class="n-f" cx="987" cy="390" r="3.6"/><circle class="n-f" cx="1027" cy="344" r="3.6"/><circle class="n-f" cx="1084" cy="344" r="3.6"/><circle class="n-f" cx="1062" cy="355" r="3.6"/><circle class="n-f" cx="1194" cy="347" r="3.6"/><circle class="n-f" cx="1124" cy="387" r="3.6"/><circle class="n-f" cx="1084" cy="292" r="3.6"/><circle class="n-f" cx="1064" cy="390" r="3.6"/><circle class="n-f" cx="1004" cy="320" r="3.6"/><circle class="n-s motif-pulse" cx="1095" cy="345" r="6"/></svg></div>
+  <div class="wrap">
+    <div class="folio reveal"><span class="folio-n">03</span><span class="folio-t">Institutional validation</span><i class="folio-rule motif-rule" aria-hidden="true"></i><span class="folio-s">Commercial and public-sector traction</span></div>
+    <div class="mag">
+      <header class="s12 reveal">
+        <h2 id="val-h"><span class="lt">A</span> Gartner Market Shaper. <span class="lt">Positioned on</span> national-security <span class="lt">programs. Signed by</span> enterprises.</h2>
+      </header>
+
+      <div class="s5 val-gartner reveal">
+        <p class="vg-k">Gartner recognition</p>
+        <p class="vg-v">Market Shaper</p>
+        <p class="vg-t">In the inaugural June 2026 Gartner&reg; Emerging Market Quadrant for Narrative Intelligence &ndash; Startup Vendors, the first time Gartner has defined and assessed this market. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/42/cyabra-recognized-as-a-market-shaper-in-the-inaugural-june-2026-gartner-emerging-market-quadrant-for-narrative-intelligence-startup-vendors-as-ai-driven-manipulation-reshapes-digital-trust" target="_blank" rel="noopener">Release, Jul&nbsp;1, 2026</a></p>
+        <p class="vg-v vg-v2">10 Hype Cycle&trade; reports</p>
+        <p class="vg-t">Named a Sample Vendor in ten 2026 Gartner Hype Cycle reports, under Disinformation Security and TrustOps, including the Hype Cycles for Generative AI, AI Governance, Digital Banking Transformation, and Public Safety and Law Enforcement. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/61/cyabra-named-a-sample-vendor-in-10-gartner-hype-cycle-reports" target="_blank" rel="noopener">Release, Oct&nbsp;21, 2026</a></p>
+        <p class="vg-legal">Gartner does not endorse any vendor, product or service depicted in its research publications, and does not advise technology users to select only those vendors with the highest ratings or other designation. Gartner research publications consist of the opinions of Gartner&rsquo;s research organization and should not be construed as statements of fact. Gartner disclaims all warranties, expressed or implied, with respect to this research, including any warranties of merchantability or fitness for a particular purpose. GARTNER and HYPE CYCLE are registered trademarks and service marks of Gartner, Inc. and/or its affiliates in the U.S. and internationally. Gartner text above is quoted from the company&rsquo;s releases. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/61/cyabra-named-a-sample-vendor-in-10-gartner-hype-cycle-reports" target="_blank" rel="noopener">Release, Oct&nbsp;21, 2026</a></p>
+      </div>
+
+      <div class="s7 val-cols">
+        <div class="val-col reveal" style="--d:.06s">
+          <h3 class="mini-h">Public sector and national security</h3>
+          <ul class="val-l">
+            <li><b>FBI.</b> Positions on the FBI&rsquo;s Specialized Open-Source Intelligence (OSINT) Tools multi-award IDIQ contract, in the Image Information and Video Information categories, with an ordering period through September 2031 in which Cyabra may compete for task orders. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/58/cyabra-awarded-positions-on-fbi-multi-award-idiq-contract-for-specialized-open-source-intelligence-osint-tools" target="_blank" rel="noopener">Release, Oct&nbsp;5</a></li>
+            <li><b>USSOCOM.</b> Accepted into the SOF RACER consortium, an accelerated route for commercial companies to respond to U.S. Special Operations Command requirements. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/57/cyabra-accepted-into-ussocoms-sof-racer-consortium-opening-a-direct-pathway-to-special-operations-requirements" target="_blank" rel="noopener">Release, Sep&nbsp;30</a></li>
+            <li><b>APAC intelligence agency.</b> A multi-year, six-figure agreement to detect, monitor and mitigate disinformation, state-sponsored manipulation and coordinated bot networks. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/46/cyabra-secures-multi-year-six-figure-contract-with-apac-intelligence-agency-to-deliver-ai-powered-narrative-intelligence" target="_blank" rel="noopener">Release, Aug&nbsp;3</a></li>
+            <li><b>European government.</b> A new European government customer, reported with the second-quarter results. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></li>
+            <li><b>National Security Advisory Council.</b> Announced Oct&nbsp;13, 2026 and chaired by board member Michael R. Pompeo, the 70th U.S. Secretary of State; an advisory body without management or board authority. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/60/cyabra-establishes-national-security-advisory-council-chaired-by-michael-pompeo-board-member-and-former-u-s-secretary-of-state" target="_blank" rel="noopener">Release, Oct&nbsp;13</a></li>
+          </ul>
+        </div>
+        <div class="val-col reveal" style="--d:.1s">
+          <h3 class="mini-h">Enterprise</h3>
+          <ul class="val-l">
+            <li><b>Fortune 500 media and entertainment company.</b> An enterprise agreement covering its marketing, communications and security teams. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/59/cyabra-secures-enterprise-agreement-with-fortune-500-media-and-entertainment-company" target="_blank" rel="noopener">Release, Oct&nbsp;8</a></li>
+            <li><b>Asia-Pacific bank.</b> A six-figure annual agreement with one of the region&rsquo;s largest banking institutions. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/55/cyabra-secures-six-figure-annual-contract-with-leading-asia-pacific-banking-institution" target="_blank" rel="noopener">Release, Sep&nbsp;17</a></li>
+            <li><b>International research institute.</b> An agreement valued at more than $500,000. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release, Aug&nbsp;13</a></li>
+            <li><b>Recognition.</b> 2025 Frost &amp; Sullivan Technology Innovation Leadership award; AI-powered Enterprise Solution of the Year at the 2026 Tech Ascension Awards. <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/56/cyabra-recognized-as-the-ai-powered-enterprise-solution-of-the-year-by-the-2026-tech-ascension-awards" target="_blank" rel="noopener">Release, Sep&nbsp;22</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s12 logos reveal" style="--d:.06s">
+        <p class="logos-k">Trusted by</p>
+        <ul class="logos-l">
+          <li><img src="img/logos/nato.svg" alt="NATO" width="232" height="58" loading="lazy"></li>
+          <li><img src="img/logos/us-department-of-state.svg" alt="U.S. Department of State" width="278" height="30" loading="lazy"></li>
+          <li><img src="img/logos/pepsico.svg" alt="PepsiCo" width="188" height="58" loading="lazy"></li>
+          <li><img src="img/logos/activision.svg" alt="Activision" width="221" height="54" loading="lazy"></li>
+          <li><img src="img/logos/elf-beauty.svg" alt="e.l.f. Beauty" width="255" height="54" loading="lazy"></li>
+        </ul>
+        <p class="logos-n">All five are shown under &ldquo;Trusted by&rdquo; on cyabra.com; NATO, PepsiCo, Activision and e.l.f. Beauty are also named in the company&rsquo;s investor presentation. Logos are trademarks of their owners and do not imply endorsement. <a class="src-l" href="https://cyabra.com/" target="_blank" rel="noopener">cyabra.com</a> <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 INVESTOR INFORMATION (white stock): the four ways in (presentation, results, filings, alerts), the dated news record since July, the filings table, and the IR contact. ============ -->
+<section id="investors" class="sec-white mag-sec" aria-labelledby="inv-h">
+  <div class="wrap">
+    <div class="folio reveal"><span class="folio-n">04</span><span class="folio-t">Investor information</span><i class="folio-rule motif-rule" aria-hidden="true"></i><span class="folio-s">Understand the business and its financial position</span></div>
+    <div class="mag">
+      <header class="s12 reveal">
+        <h2 id="inv-h"><span class="lt">Everything an investor needs,</span> from the company&rsquo;s own channels</h2>
+      </header>
+      <ul class="s12 inv-grid">
+        <li class="inv-c reveal"><span class="inv-n">A</span><h3>Investor presentation</h3><p>The company&rsquo;s current deck: the category, the platform, customers and financials.</p><a class="btn btn-primary" href="https://ir.cyabra.com/news-events/presentations" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&nearr;</span></a></li>
+        <li class="inv-c reveal" style="--d:.05s"><span class="inv-n">B</span><h3>Quarterly results</h3><p>Results releases and reports. Next: the third-quarter 10-Q.</p><a class="btn btn-ghost" href="https://ir.cyabra.com/financial-results" target="_blank" rel="noopener">Explore Quarterly Results <span class="arw" aria-hidden="true">&nearr;</span></a></li>
+        <li class="inv-c reveal" style="--d:.1s"><span class="inv-n">C</span><h3>SEC filings</h3><p>Every report the company has filed, on sec.gov, including the risk factors.</p><a class="btn btn-ghost" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0002032341&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR <span class="arw" aria-hidden="true">&nearr;</span></a></li>
+        <li class="inv-c inv-alert reveal" style="--d:.15s"><span class="inv-n">D</span><h3>Investor alerts</h3><p>Press releases and SEC filings by email, from Cyabra&rsquo;s own investor alert service; confirm by email to finish.</p><a class="btn btn-primary" href="https://ir.cyabra.com/news-events/email-alerts?utm_source=mediaconsole&amp;utm_medium=ir-landing&amp;utm_campaign=cyab-ir-2026" target="_blank" rel="noopener">Sign up for alerts <span class="arw" aria-hidden="true">&nearr;</span></a></li>
+      </ul>
+
+      <div class="s7 reveal">
+        <p class="mini-h">Recent announcements</p>
+        <ol class="cal cal-news">
+          <li class="cal-m reveal">
+            <h3 class="cal-h">Oct</h3>
+            <ol class="cal-l">
+              <li><span class="cal-d">Oct&nbsp;28</span><span class="cal-t"><b>2026 U.S. Midterm Report.</b> Cyabra&rsquo;s analysis of inauthentic activity and coordination in online conversation around competitive midterm races. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/62/cyabra-finds-coordinated-inauthentic-activity-in-five-of-six-competitive-midterm-races-affecting-candidates-from-both-parties" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Oct&nbsp;21</span><span class="cal-t"><b>Gartner Hype Cycles.</b> Named a Sample Vendor in 10 Gartner Hype Cycle reports. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/61/cyabra-named-a-sample-vendor-in-10-gartner-hype-cycle-reports" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Oct&nbsp;13</span><span class="cal-t"><b>National Security Advisory Council.</b> Chaired by Michael R. Pompeo. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/60/cyabra-establishes-national-security-advisory-council-chaired-by-michael-pompeo-board-member-and-former-u-s-secretary-of-state" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Oct&nbsp;8</span><span class="cal-t"><b>Fortune 500 agreement.</b> An enterprise agreement with a global media and entertainment company. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/59/cyabra-secures-enterprise-agreement-with-fortune-500-media-and-entertainment-company" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Oct&nbsp;5</span><span class="cal-t"><b>FBI IDIQ.</b> Positions on the FBI&rsquo;s multi-award OSINT tools contract. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/58/cyabra-awarded-positions-on-fbi-multi-award-idiq-contract-for-specialized-open-source-intelligence-osint-tools" target="_blank" rel="noopener">Release</a></span></li>
+            </ol>
+          </li>
+          <li class="cal-m reveal">
+            <h3 class="cal-h">Sep</h3>
+            <ol class="cal-l">
+              <li><span class="cal-d">Sep&nbsp;30</span><span class="cal-t"><b>USSOCOM.</b> Accepted into the SOF RACER consortium. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/57/cyabra-accepted-into-ussocoms-sof-racer-consortium-opening-a-direct-pathway-to-special-operations-requirements" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Sep&nbsp;22</span><span class="cal-t"><b>Tech Ascension Awards.</b> AI-powered Enterprise Solution of the Year. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/56/cyabra-recognized-as-the-ai-powered-enterprise-solution-of-the-year-by-the-2026-tech-ascension-awards" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Sep&nbsp;17</span><span class="cal-t"><b>Asia-Pacific bank.</b> A six-figure annual agreement. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/55/cyabra-secures-six-figure-annual-contract-with-leading-asia-pacific-banking-institution" target="_blank" rel="noopener">Release</a></span></li>
+            </ol>
+          </li>
+          <li class="cal-m reveal">
+            <h3 class="cal-h">Aug</h3>
+            <ol class="cal-l">
+              <li><span class="cal-d">Aug&nbsp;13</span><span class="cal-t"><b>Record second quarter.</b> Revenue up 39% year over year. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/48/cyabra-delivers-record-second-quarter-revenue-with-39-year-over-year-growth" target="_blank" rel="noopener">Release</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q</a></span></li>
+              <li><span class="cal-d">Aug&nbsp;11</span><span class="cal-t"><b>U.S. government sales.</b> A VP of U.S. Government Sales appointed to expand public-sector sales. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/47/cyabra-accelerates-public-sector-expansion-amid-surging-global-demand-for-narrative-intelligence-with-vp-of-u-s-government-sales-appointment" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Aug&nbsp;3</span><span class="cal-t"><b>APAC intelligence agency.</b> A multi-year, six-figure agreement. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/46/cyabra-secures-multi-year-six-figure-contract-with-apac-intelligence-agency-to-deliver-ai-powered-narrative-intelligence" target="_blank" rel="noopener">Release</a></span></li>
+            </ol>
+          </li>
+          <li class="cal-m reveal">
+            <h3 class="cal-h">Jul</h3>
+            <ol class="cal-l">
+              <li><span class="cal-d">Jul&nbsp;28</span><span class="cal-t"><b>Coordinated Activity Detection.</b> An AI agent that delivers a verdict on coordinated activity. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/45/cyabra-launches-ai-agent-that-automatically-investigates-coordinated-online-activity-and-delivers-a-verdict" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Jul&nbsp;9</span><span class="cal-t"><b>$6.0M private placement.</b> With institutional investors, management and board members. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/43/cyabra-announces-pricing-of-6-0-million-private-placement-priced-at-a-premium-to-the-market-price-with-new-and-existing-institutional-investors-management-and-board-members" target="_blank" rel="noopener">Release</a></span></li>
+              <li><span class="cal-d">Jul&nbsp;1</span><span class="cal-t"><b>Gartner Market Shaper.</b> In narrative intelligence. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/42/cyabra-recognized-as-a-market-shaper-in-the-inaugural-june-2026-gartner-emerging-market-quadrant-for-narrative-intelligence-startup-vendors-as-ai-driven-manipulation-reshapes-digital-trust" target="_blank" rel="noopener">Release</a></span></li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      <aside class="s5 team reveal" style="--d:.06s" aria-labelledby="team-h">
+        <h3 id="team-h" class="mini-h">Leadership and board</h3>
+        <ul class="roster"><li><span class="mono-i" aria-hidden="true">DB</span><span class="rn">Dan Brahmy</span><span class="rr">Co-Founder, Chief Executive Officer and director</span></li><li><span class="mono-i" aria-hidden="true">YD</span><span class="rn">Yossef Daar</span><span class="rr">Co-Founder, Chief Product Officer and director</span></li><li><span class="mono-i" aria-hidden="true">IS</span><span class="rn">Ido Shraga</span><span class="rr">Co-Founder, Chief Technology Officer</span></li><li><span class="mono-i" aria-hidden="true">YS</span><span class="rn">Yael Sandler</span><span class="rr">Chief Financial Officer; formerly CFO of Nano Dimension</span></li><li><span class="mono-i" aria-hidden="true">EH</span><span class="rn">Emmanuel Heymann</span><span class="rr">Chief Revenue Officer; formerly at Similarweb</span></li><li><span class="mono-i" aria-hidden="true">MP</span><span class="rn">Michael R. Pompeo</span><span class="rr">Director; 70th U.S. Secretary of State and former CIA Director</span></li><li><span class="mono-i" aria-hidden="true">JS</span><span class="rn">Josette Sheeran</span><span class="rr">Director; former Executive Director, UN World Food Programme</span></li><li><span class="mono-i" aria-hidden="true">JF</span><span class="rn">James Flanagan</span><span class="rr">Director, audit committee chair; former PwC Vice Chairman</span></li><li><span class="mono-i" aria-hidden="true">SV</span><span class="rn">Sonny Vu</span><span class="rr">Director; founder of Misfit Wearables</span></li><li><span class="mono-i" aria-hidden="true">MM</span><span class="rn">Michael Madon</span><span class="rr">Director; former SVP and GM, Mimecast</span></li></ul>
+        <p class="team-note">Roles from the 8-K of Mar&nbsp;31, 2026; backgrounds as the company presents them. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">8-K Mar&nbsp;31, Item 5.02</a> <a class="src-l" href="https://d1io3yog0oux5.cloudfront.net/_16e7b285fceb393b76000523a06f919f/cyabra/db/919/9504/pdf/Cyabra+-+Investor+Deck-+August+2026-+final.pdf" target="_blank" rel="noopener">Investor presentation, Aug&nbsp;2026</a> <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/60/cyabra-establishes-national-security-advisory-council-chaired-by-michael-pompeo-board-member-and-former-u-s-secretary-of-state" target="_blank" rel="noopener">Release, Oct&nbsp;13</a></p>
+      </aside>
+
+      <div class="s12 reveal">
+        <h3 class="mini-h">Filings this page draws on</h3>
+        <div class="table-scroll"><table class="fin fl-t"><caption class="cap-sr">Filings used, newest first, 2026</caption><thead><tr><th scope="col">Filed</th><th scope="col">Form</th><th scope="col">What it is</th><th scope="col"><span class="sr">Link</span></th></tr></thead><tbody>
+          <tr><td class="d" data-label="Filed">Oct&nbsp;15</td><th scope="row">DEF 14A</th><td class="terms" data-label="What it is">Proxy statement for the Nov&nbsp;10, 2026 annual meeting</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026110049/ea0307606-03.htm" target="_blank" rel="noopener">Open<span class="sr"> DEF 14A filed Oct&nbsp;15</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">Oct&nbsp;8</td><th scope="row">S-1</th><td class="terms" data-label="What it is">Registration statement, with business description and risk factors</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026107694/ea0307932-s1_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> S-1 filed Oct&nbsp;8</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">Sep&nbsp;10</td><th scope="row">8-K</th><td class="terms" data-label="What it is">Closings of the Sep&nbsp;9 exchange and preferred-stock conversion</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026098557/ea0304948-8k_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> 8-K filed Sep&nbsp;10</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">Aug&nbsp;13</td><th scope="row">10-Q</th><td class="terms" data-label="What it is">Quarter ended Jun&nbsp;30, 2026</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> 10-Q filed Aug&nbsp;13</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">Jul&nbsp;10</td><th scope="row">8-K</th><td class="terms" data-label="What it is">July offering, exchange and conversion agreements</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026077124/ea0297600-8k_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> 8-K filed Jul&nbsp;10</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">Jun&nbsp;12</td><th scope="row">8-K</th><td class="terms" data-label="What it is">Nasdaq notices of Jun&nbsp;9</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026068252/ea0294589-8k_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> 8-K filed Jun&nbsp;12</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">May&nbsp;15</td><th scope="row">10-Q</th><td class="terms" data-label="What it is">Quarter ended Mar&nbsp;31, 2026</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026057819/ea0290479-10q_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> 10-Q filed May&nbsp;15</span></a></td></tr>
+          <tr><td class="d" data-label="Filed">Mar&nbsp;31</td><th scope="row">8-K</th><td class="terms" data-label="What it is">Completion of the business combination, with Legacy Cyabra&rsquo;s audited 2025 and 2024 results</td><td class="lk"><a class="doc-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">Open<span class="sr"> 8-K filed Mar&nbsp;31</span></a></td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="s12 contact-grid reveal" id="contact">
+        <div class="contact-col">
+          <h3 class="mini-h">Investor relations</h3>
+          <p><a class="doc-l" href="mailto:IR@cyabra.com">IR@cyabra.com</a></p>
+          <p><a class="doc-l" href="https://ir.cyabra.com/" target="_blank" rel="noopener">ir.cyabra.com <span aria-hidden="true">&nearr;</span></a></p>
+          <p><a class="doc-l" href="https://cyabra.com/" target="_blank" rel="noopener">cyabra.com <span aria-hidden="true">&nearr;</span></a></p>
+        </div>
+        <div class="contact-col">
+          <h3 class="mini-h">Principal executive offices</h3>
+          <address>Cyabra, Inc.<br>13 Gershon Shatz<br>Tel Aviv 6997543, Israel<br>Nasdaq: CYAB &middot; CIK 0002032341</address>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 RISK DISCLOSURES (the gravest band): material risks, accurately and in the company's words, placed where an investor reads disclosures rather than used as a hook. ============ -->
+<section id="disclosures" class="sec-dark sec-dark-2 mag-sec dis" aria-labelledby="dis-h">
+  <div class="wrap">
+    <div class="folio reveal"><span class="folio-n">05</span><span class="folio-t">Risk disclosures</span><i class="folio-rule motif-rule" aria-hidden="true"></i><span class="folio-s">From the company&rsquo;s SEC filings</span></div>
+    <div class="mag">
+      <header class="s5 dis-head sticky-h reveal">
+        <h2 id="dis-h"><span class="lt">Material risks,</span> in the filings&rsquo; words</h2>
+        <p class="lead">An investment in Cyabra involves risk. These are the principal items the company&rsquo;s filings describe; the full risk factors are in the S-1 and the 10-Qs.</p>
+      </header>
+      <div class="s7 gc reveal" style="--d:.06s">
+        <p class="gc-k">Liquidity and going concern <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 1</a></p>
+        <blockquote class="gc-q">
+          <p>Based on the projected cash flows and cash balance as of June 30, 2026, management is of the opinion that without further fund raising it will not have sufficient resources to enable it to continue its operating activities, including the development and marketing of its products for a period of 12 months from the balance sheet date of these consolidated financial statements. As a result, there is a substantial doubt about the Company&rsquo;s ability to continue as a going concern.</p>
+        </blockquote>
+        <div class="gc-pair">
+          <div><h3 class="gc-h">Management&rsquo;s plans</h3><p>Continuing commercialization of the Company&rsquo;s products and securing sufficient funding through the sale of additional equity securities. There are no assurances however, that the Company will be successful in obtaining the level of financing needed for its operations.</p></div>
+          <div><h3 class="gc-h">Since the balance-sheet date</h3><p>Cash was $0.8M at Jun&nbsp;30, 2026 against $13.9M of current liabilities, $3.5M of which was deferred revenue. The July offering raised about $5.3M net. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, Note 9</a></p></div>
+        </div>
+      </div>
+
+      <ol class="s12 dis-list">
+        <li class="dis-i reveal">
+          <span class="dis-n">01</span>
+          <div class="dis-b"><h3>Nasdaq listing</h3>
+            <p>On Jun&nbsp;9, 2026 Nasdaq notified the company that its bid price had closed below $1.00 for 30 consecutive business days and that the market value of its publicly held shares had been below $15,000,000; it has until Dec&nbsp;7, 2026 to regain compliance. An earlier notice, on May&nbsp;13, concerned the market value of listed securities, with a compliance period to Nov&nbsp;9, 2026. The Oct&nbsp;15 proxy asks stockholders at the Nov&nbsp;10 annual meeting to authorize a reverse stock split at a ratio between 1-for-2 and 1-for-30, to be set by the board. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026068252/ea0294589-8k_cyabra.htm" target="_blank" rel="noopener">8-K Jun&nbsp;12, Item 3.01</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026057819/ea0290479-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Mar&nbsp;31, Part II Item 1A</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026110049/ea0307606-03.htm" target="_blank" rel="noopener">DEF 14A Oct&nbsp;15, Proposal 3</a></p></div>
+        </li>
+        <li class="dis-i reveal">
+          <span class="dis-n">02</span>
+          <div class="dis-b"><h3>Dilution</h3>
+            <p>The July offering and the September exchange and conversion issued common shares, pre-funded warrants and Series A and Series B warrants (exercise prices $0.50 and $0.45) over many more shares than the 17.6 million outstanding on the 10-Q cover, and the 2026 equity plan reserve was raised to 22,072,125 shares, growing each year to 15% of the fully diluted capitalization. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026077124/ea0297600-8k_cyabra.htm" target="_blank" rel="noopener">8-K Jul&nbsp;10, Item 1.01</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026098557/ea0304948-8k_cyabra.htm" target="_blank" rel="noopener">8-K Sep&nbsp;10, Item 3.02</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026096962/ea0304485-8k_cyabra.htm" target="_blank" rel="noopener">8-K Sep&nbsp;3, Item 5.02</a></p></div>
+        </li>
+        <li class="dis-i reveal">
+          <span class="dis-n">03</span>
+          <div class="dis-b"><h3>Losses</h3>
+            <p>The net loss was $14.2M for the first half of 2026, including $5.4M of share-based compensation and $3.4M of business-combination costs. Significant revenues are needed to reach profitability, and the company may not achieve it. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, MD&amp;A</a></p></div>
+        </li>
+        <li class="dis-i reveal">
+          <span class="dis-n">04</span>
+          <div class="dis-b"><h3>Company-defined measures</h3>
+            <p>ARR and adjusted EBITDA are not GAAP. The company says ARR is not a forecast; it was $6.1M at both Dec&nbsp;31, 2024 and Dec&nbsp;31, 2025, which it attributes to renewals and new agreements shifting into early 2026 on extended procurement timelines, particularly in the public sector. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">8-K Mar&nbsp;31, MD&amp;A</a></p></div>
+        </li>
+        <li class="dis-i reveal">
+          <span class="dis-n">05</span>
+          <div class="dis-b"><h3>Government contracts</h3>
+            <p>An IDIQ position does not guarantee task orders of any material value, and extended public-sector procurement timelines have shifted renewals and new agreements. <a class="src-l" href="https://ir.cyabra.com/news-events/press-releases/detail/58/cyabra-awarded-positions-on-fbi-multi-award-idiq-contract-for-specialized-open-source-intelligence-osint-tools" target="_blank" rel="noopener">Release, Oct&nbsp;5, forward-looking statements</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026036722/ea0283362-8k_cyabra.htm" target="_blank" rel="noopener">8-K Mar&nbsp;31, MD&amp;A</a></p></div>
+        </li>
+        <li class="dis-i reveal">
+          <span class="dis-n">06</span>
+          <div class="dis-b"><h3>Related party</h3>
+            <p>Alpha Capital Anstalt, an affiliate of the SPAC sponsor, lent to the company in 2024 to 2026 and exchanged its Series C preferred stock on Sep&nbsp;9 for pre-funded warrants and Series A and Series B warrants. <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026088752/ea0300928-10q_cyabra.htm" target="_blank" rel="noopener">10-Q Jun&nbsp;30, convertible notes and Note 8</a> <a class="src-l" href="https://www.sec.gov/Archives/edgar/data/2032341/000121390026098557/ea0304948-8k_cyabra.htm" target="_blank" rel="noopener">8-K Sep&nbsp;10, Item 3.02</a></p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-logo" href="#hero" aria-label="Cyabra, back to the top"><img src="img/logo-reversed.svg" alt="Cyabra" width="238" height="82"></a>
+      <ul class="footer-links">
+        <li><a href="https://ir.cyabra.com/" target="_blank" rel="noopener">Official investor site</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0002032341&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings (EDGAR)</a></li>
+        <li><a href="https://cyabra.com/" target="_blank" rel="noopener">cyabra.com</a></li>
+        <li><a href="#disclosures">Disclosures</a></li>
+        <li><a href="#investors">Investor information</a></li>
+      </ul>
+    </div>
+    <p class="fls"><b>Sources and method:</b> Financial figures come from the company&rsquo;s quarterly reports on Form 10-Q for the quarters ended March 31, 2026 (filed May 15, 2026) and June 30, 2026 (filed August 13, 2026), its current report on Form 8-K filed March 31, 2026 (the audited results of Legacy Cyabra for 2025 and 2024), its other Forms 8-K, its registration statement on Form S-1 filed October 8, 2026 and its proxy statements through October 15, 2026, each linked beside the item. Business developments, customer agreements and recognition are attributed to the company&rsquo;s press releases on ir.cyabra.com with their dates; 2023 revenue, 2023 to 2025 gross margins and executive backgrounds are as presented in the company&rsquo;s August 2026 investor presentation. Financial tables are in US dollars as filed (thousands, as the company reports them). The annual report on Form 10-K filed March 26, 2026 is the pre-merger shell company&rsquo;s and is not used for operating results. Annualized recurring revenue and adjusted EBITDA are measures the company defines and are not GAAP. The Cyabra logo and the two illustrations are the company&rsquo;s own, from cyabra.com; the customer logos are shown as they appear under &ldquo;Trusted by&rdquo; on cyabra.com and are trademarks of their owners; the owl line art and the favicon are from invest.cyabra.com; the network fields are original drawings. This page shows no live share quote.</p>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Cyabra investor relations website. It is not affiliated with, endorsed by, or maintained by Cyabra, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://invest.cyabra.com/">invest.cyabra.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to continue as a going concern and to raise the additional capital it says it needs, the dilution that would follow from the securities issued and issuable in 2026, the continued listing of its common stock on Nasdaq, the limited revenue history of its application, the company-defined measures it reports (ARR and adjusted EBITDA) which are not GAAP, its reliance on contracts with public-sector customers and their procurement timing, its operations in Israel, competition, and the protection of its technology. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This concept page shows no live or delayed share quote; the only prices of Cyabra shares it cites are the $0.435 and $0.4349 offering prices stated in the company's filings, with their dates; warrant exercise prices and Nasdaq thresholds are quoted as filed.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+/* wave: hardened wave-field hero JS, inline value noise (no CDN import). Band: dark. Integrity: inert unless
+   #hero-motif.wave-motif exists; one static frame and no rAF loop under reduced motion; pauses off-screen, in a hidden
+   tab and whenever motion.js sets .paused (user toggle); first frame drawn synchronously so renders are never blank. */
+(function(){
+  var el=document.getElementById('hero-motif'); if(!el||!el.classList.contains('wave-motif')) return;
+  var NS='http://www.w3.org/2000/svg', cs=getComputedStyle(el);
+  var STROKE=(cs.getPropertyValue('--motif-stroke')||'').trim()||'rgba(255,255,255,.28)';
+  var OP=(cs.getPropertyValue('--motif-stroke-op')||'').trim()||'.26';
+  var BASE_GAP=parseFloat(cs.getPropertyValue('--motif-gap'))||8;
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* 2D value noise, deterministic, range [-1,1] */
+  function makeNoise2D(seed){
+    var p=new Uint8Array(512),i,j,t,r=(seed>>>0)||1;
+    for(i=0;i<256;i++)p[i]=i;
+    for(i=255;i>0;i--){r=(r*1664525+1013904223)>>>0;j=r%(i+1);t=p[i];p[i]=p[j];p[j]=t;}
+    for(i=0;i<256;i++)p[i+256]=p[i];
+    function g(ix,iy){return p[(p[ix&255]+(iy&255))&255]/127.5-1;}
+    function fade(u){return u*u*u*(u*(u*6-15)+10);}
+    return function(x,y){
+      var xi=Math.floor(x),yi=Math.floor(y),fx=fade(x-xi),fy=fade(y-yi);
+      var a=g(xi,yi)+(g(xi+1,yi)-g(xi,yi))*fx, b=g(xi,yi+1)+(g(xi+1,yi+1)-g(xi,yi+1))*fx;
+      return a+(b-a)*fy;
+    };
+  }
+  var noise2D=makeNoise2D(20240917);   /* fixed seed: renders are reproducible for verify */
+
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.style.cssText='position:absolute;top:0;left:0;display:block';
+  el.appendChild(svg);
+
+  var W=0,H=0,gap=BASE_GAP,lines=[],paths=[],rect={left:0,top:0};
+  var mouse={x:-9999,y:-9999,sx:-9999,sy:-9999,lx:0,ly:0,vs:0,a:0,set:false};
+  var phase=0,last=-1,rafId=0,running=false,visible=!('IntersectionObserver' in window),built=false,queued=false,paused=false;
+
+  function cacheRect(){var r=el.getBoundingClientRect();rect.left=r.left;rect.top=r.top;return r;}
+  function build(){
+    var r=cacheRect(),i,j; W=Math.round(r.width); H=Math.round(r.height);
+    for(i=0;i<paths.length;i++)paths[i].remove();
+    paths=[];lines=[];built=false;
+    if(W<2||H<2) return;                       /* 0x0 at init: the ResizeObserver retries */
+    svg.style.width=W+'px'; svg.style.height=H+'px';
+    gap=W<900?Math.max(BASE_GAP,14):BASE_GAP;  /* coarser grid on phones */
+    var cols=Math.ceil((W+200)/gap),rows=Math.ceil((H+30)/gap);
+    var x0=(W-gap*cols)/2,y0=(H-gap*rows)/2;
+    for(i=0;i<cols;i++){
+      var pts=[];
+      for(j=0;j<rows;j++)pts.push({x:x0+gap*i,y:y0+gap*j,wx:0,wy:0,cx:0,cy:0,vx:0,vy:0});
+      var path=document.createElementNS(NS,'path');
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke',STROKE);
+      path.setAttribute('stroke-opacity',OP);
+      path.setAttribute('stroke-width','1');
+      svg.appendChild(path); paths.push(path); lines.push(pts);
+    }
+    built=true;
+  }
+  function step(){
+    var i,j,pts,p,m,dx,dy,d,l,s,f;
+    mouse.sx+=(mouse.x-mouse.sx)*0.1; mouse.sy+=(mouse.y-mouse.sy)*0.1;
+    dx=mouse.x-mouse.lx; dy=mouse.y-mouse.ly; d=Math.hypot(dx,dy);
+    mouse.vs+=(d-mouse.vs)*0.1; mouse.vs=Math.min(100,mouse.vs);
+    mouse.lx=mouse.x; mouse.ly=mouse.y; mouse.a=Math.atan2(dy,dx);
+    for(i=0;i<lines.length;i++){ pts=lines[i];
+      for(j=0;j<pts.length;j++){ p=pts[j];
+        m=noise2D((p.x+phase*0.008)*0.003,(p.y+phase*0.003)*0.002)*8;
+        p.wx=Math.cos(m)*12; p.wy=Math.sin(m)*6;
+        dx=p.x-mouse.sx; dy=p.y-mouse.sy; d=Math.hypot(dx,dy); l=Math.max(175,mouse.vs);
+        if(d<l){ s=1-d/l; f=Math.cos(d*0.001)*s;
+          p.vx+=Math.cos(mouse.a)*f*l*mouse.vs*0.00035;
+          p.vy+=Math.sin(mouse.a)*f*l*mouse.vs*0.00035; }
+        p.vx+=(0-p.cx)*0.01; p.vy+=(0-p.cy)*0.01; p.vx*=0.95; p.vy*=0.95;
+        p.cx=Math.max(-50,Math.min(50,p.cx+p.vx));
+        p.cy=Math.max(-50,Math.min(50,p.cy+p.vy));
+      }
+    }
+  }
+  function draw(){
+    var i,j,pts,p,d;
+    for(i=0;i<lines.length;i++){
+      pts=lines[i]; if(pts.length<2||!paths[i])continue; p=pts[0];
+      d='M '+(p.x+p.wx).toFixed(1)+' '+(p.y+p.wy).toFixed(1);
+      for(j=1;j<pts.length;j++){p=pts[j];
+        d+=' L '+(p.x+p.wx+p.cx).toFixed(1)+' '+(p.y+p.wy+p.cy).toFixed(1);}
+      paths[i].setAttribute('d',d);
+    }
+  }
+  function tick(t){
+    if(!running)return;
+    var dt=last<0?16:Math.min(t-last,64); last=t; phase+=dt;  /* phase survives a pause */
+    step(); draw(); rafId=requestAnimationFrame(tick);
+  }
+  function start(){ if(running||reduce||!built)return; running=true; last=-1; rafId=requestAnimationFrame(tick); }
+  function stop(){ running=false; if(rafId)cancelAnimationFrame(rafId); rafId=0; }
+  function sync(){ if(visible&&!document.hidden&&built&&!reduce&&!paused)start(); else stop(); }
+  function init(){ build(); if(built){step();draw();} }      /* build + paint ONE frame, synchronously */
+
+  init();                       /* never wait for a rAF to paint the first frame (headless renders, background tabs) */
+
+  if('ResizeObserver' in window){
+    var ro=new ResizeObserver(function(){                    /* rAF-throttled: one rebuild per frame */
+      if(queued)return; queued=true;
+      requestAnimationFrame(function(){
+        queued=false;
+        var r=el.getBoundingClientRect();
+        if(built&&Math.round(r.width)===W&&Math.round(r.height)===H)return;   /* no real size change */
+        var was=running; stop(); init();                     /* reduce: init() is the whole story */
+        if(!reduce&&(was||visible))sync();
+      });
+    });
+    ro.observe(el);
+  }
+
+  if(!reduce){
+    if('IntersectionObserver' in window){
+      var mo=new IntersectionObserver(function(en){visible=en[0].isIntersecting;sync();},{threshold:0});
+      mo.observe(el);
+    }
+    document.addEventListener('visibilitychange',sync);
+    if('MutationObserver' in window)new MutationObserver(function(){paused=el.classList.contains('paused');sync();})
+      .observe(el,{attributes:true,attributeFilter:['class']});           /* motion.js .paused: off-screen, hidden, user */
+    window.addEventListener('scroll',cacheRect,{passive:true});
+    window.addEventListener('pointermove',function(e){        /* passive, never preventDefault, never touchmove */
+      mouse.x=e.clientX-rect.left; mouse.y=e.clientY-rect.top;
+      if(!mouse.set){mouse.sx=mouse.x;mouse.sy=mouse.y;mouse.lx=mouse.x;mouse.ly=mouse.y;mouse.set=true;}
+    },{passive:true});
+    sync();
+  }
+})();
+</script>
+</body>
+</html>
